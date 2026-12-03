@@ -15,8 +15,8 @@ export const navLinks = [
 export const contact = {
   email: "contato@aragaodev.com",
   whatsapp: {
-    url: "https://wa.me/5579981575179",
-    display: "(79) 98157-5179",
+    url: "https://wa.me/5571981579082",
+    display: "(71) 98157-9082",
   },
   instagram: {
     url: "https://www.instagram.com/aragao_Dev/",

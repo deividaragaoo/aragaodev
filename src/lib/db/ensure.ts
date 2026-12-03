@@ -401,7 +401,7 @@ async function ensureSchemaAndSeed() {
       name: "Aragão Dev",
       tagline: "Sistemas Sob Medida",
       email: "contato@aragaodev.com",
-      whatsapp: "(79) 98157-5179",
+      whatsapp: "(71) 98157-9082",
       instagram: "@aragao_Dev",
       website: "https://aragaodev.com",
       logoPath: "/brand/aragaodev-logo.png",

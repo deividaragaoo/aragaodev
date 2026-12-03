@@ -7,7 +7,7 @@ export function JsonLd() {
     description:
       "Software house premium especializada em desenvolvimento web, apps mobile e design UI/UX.",
     email: "contato@aragaodev.com",
-    telephone: "+55-79-98157-5179",
+    telephone: "+55-71-98157-9082",
     address: {
       "@type": "PostalAddress",
       addressCountry: "BR",
