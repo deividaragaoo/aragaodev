@@ -1,0 +1,22 @@
+/* Campanha BLACK DE NATAL ARAGÃODEV — estilos isolados (remover pasta = campanha removida). */
+.bn-glow {
+  background:
+    radial-gradient(34rem 20rem at 85% 0%, rgba(255, 91, 31, 0.22), transparent 70%),
+    radial-gradient(26rem 16rem at 0% 100%, rgba(255, 91, 31, 0.1), transparent 70%),
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 62% 80%, rgba(255, 255, 255, 0.4) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 90% 55%, rgba(212, 175, 55, 0.6) 0 1px, transparent 1.5px);
+}
+.bn-card { box-shadow: 0 0 0 1px rgba(255, 91, 31, 0.08), 0 30px 90px rgba(255, 91, 31, 0.1); }
+.bn-ornament { animation: bn-spin 60s linear infinite; }
+.bn-kicker { display: inline-flex; gap: 0.5rem; }
+.bn-kicker::before { content: "✦"; color: #d4af37; }
+.bn-badge { animation: bn-pulse 3.2s ease-in-out infinite; }
+@keyframes bn-spin { to { transform: rotate(360deg); } }
+@keyframes bn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 91, 31, 0); }
+  50% { box-shadow: 0 0 22px 0 rgba(255, 91, 31, 0.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bn-ornament, .bn-badge { animation: none; }
+}

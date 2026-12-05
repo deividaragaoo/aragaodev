@@ -104,7 +104,13 @@ function ContactVisual({ a, b }: { a: string; b: string }) {
   );
 }
 
-export function EntryGate({ onEnter }: { onEnter: () => void }) {
+export function EntryGate({
+  onEnter,
+  badge,
+}: {
+  onEnter: () => void;
+  badge?: React.ReactNode;
+}) {
   const { locale } = usePreferences();
   const t = copy[locale];
   const reduce = useReducedMotion();
@@ -164,6 +170,7 @@ export function EntryGate({ onEnter }: { onEnter: () => void }) {
           >
             {t.title}
           </h2>
+          {badge}
         </motion.div>
 
         <div className="mt-9 grid w-full grid-cols-1 gap-5 sm:mt-12 md:grid-cols-2 md:gap-6">

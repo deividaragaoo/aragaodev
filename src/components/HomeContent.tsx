@@ -11,6 +11,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ContactNamePanel } from "@/components/ui/ContactNamePanel";
 import { ProjectModal } from "@/components/ui/ProjectModal";
 import { EntryGate, markEntered } from "@/components/entry/EntryGate";
+import { BlackNatalBanner, BlackNatalServices, BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
 import { VirtualAgent } from "@/components/ui/VirtualAgent";
 import { SitePreferencesProvider } from "@/components/providers/SitePreferences";
 import type { Project } from "@/lib/data";
@@ -37,10 +38,13 @@ export function HomeContent({
     return () => cancelAnimationFrame(id);
   }, [gateOpen]);
 
-  const enterSite = () => {
+  const enterSite = (targetId?: string) => {
     markEntered();
     setGateOpen(false);
     window.scrollTo({ top: 0 });
+    if (targetId) {
+      setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" }), 450);
+    }
   };
 
   return (
@@ -48,7 +52,10 @@ export function HomeContent({
       initialLocale={initialLocale}
       initialTheme={initialTheme}
     >
-      {gateOpen && <EntryGate onEnter={enterSite} />}
+      {gateOpen && <EntryGate
+          onEnter={() => enterSite()}
+          badge={<BlackNatalGateBadge onClick={() => enterSite(CAMPAIGN_ID)} />}
+        />}
       <div inert={gateOpen} aria-hidden={gateOpen || undefined}>
       <LoadingScreen />
       <Navbar onRequestContact={() => setContactPanelOpen(true)} />
@@ -57,6 +64,8 @@ export function HomeContent({
           onProjectSelect={setSelectedProject}
           onRequestContact={() => setContactPanelOpen(true)}
         />
+        <BlackNatalBanner />
+        <BlackNatalServices />
         <Projects onProjectSelect={setSelectedProject} />
         <Services />
         <FinalCTA onRequestContact={() => setContactPanelOpen(true)} />
