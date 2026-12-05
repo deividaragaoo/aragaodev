@@ -8,8 +8,6 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { usePreferences } from "@/components/providers/SitePreferences";
 import { buildEntryWhatsAppUrl } from "@/lib/whatsapp";
 
-export const ENTRY_COOKIE = "aragao-entry";
-
 const copy = {
   pt: {
     kicker: "Bem-vindo",
@@ -44,10 +42,6 @@ const copy = {
     },
   },
 } as const;
-
-export function markEntered() {
-  document.cookie = `${ENTRY_COOKIE}=1; path=/; SameSite=Lax`;
-}
 
 function PortfolioVisual() {
   return (

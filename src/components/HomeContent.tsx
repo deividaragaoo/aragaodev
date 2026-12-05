@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
@@ -10,7 +10,7 @@ import { Services } from "@/components/sections/Services";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ContactNamePanel } from "@/components/ui/ContactNamePanel";
 import { ProjectModal } from "@/components/ui/ProjectModal";
-import { EntryGate, markEntered } from "@/components/entry/EntryGate";
+import { EntryGate } from "@/components/entry/EntryGate";
 import { BlackNatalBanner, BlackNatalServices, BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
 import { VirtualAgent } from "@/components/ui/VirtualAgent";
 import { SitePreferencesProvider } from "@/components/providers/SitePreferences";
@@ -30,16 +30,7 @@ export function HomeContent({
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [contactPanelOpen, setContactPanelOpen] = useState(false);
 
-  // Links diretos (ex.: /#projetos) pulam a tela de escolha.
-  useEffect(() => {
-    if (!gateOpen || !window.location.hash) return;
-    markEntered();
-    const id = requestAnimationFrame(() => setGateOpen(false));
-    return () => cancelAnimationFrame(id);
-  }, [gateOpen]);
-
   const enterSite = (targetId?: string) => {
-    markEntered();
     setGateOpen(false);
     window.scrollTo({ top: 0 });
     if (targetId) {

@@ -7,14 +7,12 @@ export default async function Home() {
   const locale = parseLocale(jar.get("aragao-lang")?.value);
   const theme = parseTheme(jar.get("aragao-theme")?.value);
 
-  // Primeira visita da sessão: mostra a tela de escolha. Depois de escolher "Explorar site", não volta.
-  const showEntryGate = !jar.get("aragao-entry")?.value;
-
+  // A tela de escolha aparece em todo carregamento do domínio principal (acesso, F5, nova aba).
   return (
     <HomeContent
       initialLocale={locale}
       initialTheme={theme}
-      showEntryGate={showEntryGate}
+      showEntryGate
     />
   );
 }
