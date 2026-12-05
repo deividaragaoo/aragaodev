@@ -1,0 +1,155 @@
+/* Tema de Natal — todo escopo sob html[data-season="christmas"] (remover pasta = tema removido). */
+html[data-season="christmas"] {
+  --xmas-red: #c8102e;
+  --xmas-gold: #d4af37;
+  --xmas-green: #0f3d2e;
+}
+
+/* Brilho ambiente muito sutil nos cantos */
+html[data-season="christmas"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60rem 28rem at 0% 0%, rgba(200, 16, 46, 0.07), transparent 70%),
+    radial-gradient(60rem 28rem at 100% 100%, rgba(15, 61, 46, 0.18), transparent 70%);
+}
+
+/* Luzes sob o cabeçalho */
+.xmas-lights {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(3.5rem + env(safe-area-inset-top, 0px));
+  height: 14px;
+  z-index: 99;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 6px, #c8102e 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 32px 8px, #d4af37 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 56px 6px, #2f8f5b 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 80px 8px, #ff6b35 0 2.5px, transparent 3.5px);
+  background-size: 96px 14px;
+  opacity: 0.8;
+  animation: xmas-twinkle 3.6s ease-in-out infinite;
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+@media (min-width: 640px) {
+  .xmas-lights { top: calc(4rem + env(safe-area-inset-top, 0px)); }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.45; }
+}
+
+/* Neve */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  pointer-events: none;
+  overflow: hidden;
+}
+.xmas-snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.6);
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.xmas-snow span:nth-child(n + 9) { display: none; }
+@media (min-width: 768px) {
+  .xmas-snow span:nth-child(n + 9) { display: block; }
+}
+@keyframes xmas-fall {
+  to { transform: translate3d(var(--xmas-drift, 20px), 105vh, 0); }
+}
+
+/* Mensagem de boas festas */
+.xmas-greeting {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  max-width: min(22rem, calc(100vw - 6.5rem));
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.5rem 0.6rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(12, 12, 12, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  color: #f5efe0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  animation: xmas-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.xmas-greeting strong { color: var(--xmas-gold); font-weight: 600; }
+.xmas-greeting p { margin: 0; }
+.xmas-greeting-star { color: var(--xmas-gold); }
+.xmas-greeting button {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; flex-shrink: 0; border-radius: 9999px; color: #a1a1aa;
+}
+.xmas-greeting button:hover { color: #fff; }
+@keyframes xmas-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Detalhes pontuais em seções */
+html[data-season="christmas"] #projetos,
+html[data-season="christmas"] #servicos { position: relative; }
+html[data-season="christmas"] #projetos::before,
+html[data-season="christmas"] #servicos::before {
+  content: "✦";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 0.75rem;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--xmas-gold);
+  background: var(--background);
+  letter-spacing: 0.4em;
+  pointer-events: none;
+}
+html[data-season="christmas"] .portfolio-type article button:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+}
+html[data-season="christmas"] footer { border-top-color: rgba(212, 175, 55, 0.18); }
+html[data-season="christmas"] ::selection { background: rgba(200, 16, 46, 0.35); }
+
+/* Tela de entrada — detalhes natalinos */
+html[data-season="christmas"] .entry-gate::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8px 6px, #c8102e 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 32px 8px, #d4af37 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 56px 6px, #2f8f5b 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 80px 8px, #ff6b35 0 2.5px, transparent 3.5px);
+  background-size: 96px 14px;
+  opacity: 0.8;
+  animation: xmas-twinkle 3.6s ease-in-out infinite;
+}
+html[data-season="christmas"] .entry-gate-kicker::before { content: "✦ "; color: var(--xmas-gold); }
+html[data-season="christmas"] .entry-gate-kicker::after { content: " ✦"; color: var(--xmas-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+  .xmas-lights, html[data-season="christmas"] .entry-gate::before { animation: none; }
+  .xmas-greeting { animation: none; }
+}

@@ -123,7 +123,7 @@ export function HeroClients({ onProjectSelect }: HeroClientsProps) {
           {projects.map((project, index) => {
             const lightBg = isLightBackground(project.imageBg);
             const imageSrc = getCardLogo(project);
-            const isCover = project.imageFit === "cover";
+            const isCover = project.imageFit === "cover" && !project.heroImage;
             const isWideLogo = project.heroImageAspect === "wide";
 
             return (

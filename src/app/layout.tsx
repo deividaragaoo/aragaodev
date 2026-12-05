@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import { cookies } from "next/headers";
 import { htmlLang, parseLocale, parseTheme } from "@/lib/i18n";
 import { PREFERENCE_SCRIPT } from "@/lib/preferences-script";
+import { SeasonalLayer, season, siteIcons } from "@/seasonal";
 import { JsonLd } from "./json-ld";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  icons: siteIcons,
   title: {
     default: "Aragão Dev | Software House Premium",
     template: "%s | Aragão Dev",
@@ -88,6 +90,7 @@ export default async function RootLayout({
       lang={htmlLang(locale)}
       data-theme={theme}
       data-locale={locale}
+      data-season={season}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} h-full scroll-smooth`}
     >
@@ -97,6 +100,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
         <JsonLd />
         {children}
+        <SeasonalLayer />
       </body>
     </html>
   );

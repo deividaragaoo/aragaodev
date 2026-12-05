@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { seasonLogo } from "@/seasonal";
 
 interface BrandLogoProps {
   className?: string;
@@ -16,6 +17,25 @@ const sizeStyles = {
 };
 
 export function BrandLogo({ className, size = "md" }: BrandLogoProps) {
+  if (seasonLogo) {
+    // Versão sazonal: mesma caixa do logo original; o gorro avança sobre a margem superior.
+    return (
+      <div
+        className={cn("relative inline-block", sizeStyles[size], className)}
+        style={{ aspectRatio: `${seasonLogo.width} / ${seasonLogo.baseHeight}` }}
+      >
+        <Image
+          src={seasonLogo.src}
+          alt="Aragão Dev."
+          width={seasonLogo.width}
+          height={seasonLogo.height}
+          className="brand-logo absolute bottom-0 left-0 h-[125%] w-auto max-w-none"
+          priority={size === "sm"}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className={cn("inline-flex items-center", className)}>
       <Image

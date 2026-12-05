@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { CHRISTMAS_ACTIVE, christmasIcons, christmasLogo } from "./christmas/config";
+
+/** Ponto único de integração dos temas sazonais. */
+export const season = CHRISTMAS_ACTIVE ? ("christmas" as const) : undefined;
+
+/** Logo sazonal (ou undefined para usar o original). */
+export const seasonLogo = CHRISTMAS_ACTIVE ? christmasLogo : undefined;
+
+const defaultIcons: Metadata["icons"] = {
+  icon: [
+    { url: "/favicon.ico", sizes: "any" },
+    { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+  ],
+  apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
+};
+
+export const siteIcons: Metadata["icons"] = CHRISTMAS_ACTIVE
+  ? (christmasIcons as Metadata["icons"])
+  : defaultIcons;
+
+export { SeasonalLayer } from "./SeasonalLayer";

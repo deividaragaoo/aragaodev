@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { LoadingScreen } from "@/components/layout/LoadingScreen";
@@ -10,6 +10,7 @@ import { Services } from "@/components/sections/Services";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ContactNamePanel } from "@/components/ui/ContactNamePanel";
 import { ProjectModal } from "@/components/ui/ProjectModal";
+import { EntryGate, markEntered } from "@/components/entry/EntryGate";
 import { VirtualAgent } from "@/components/ui/VirtualAgent";
 import { SitePreferencesProvider } from "@/components/providers/SitePreferences";
 import type { Project } from "@/lib/data";
@@ -18,18 +19,37 @@ import type { Locale, Theme } from "@/lib/i18n";
 export function HomeContent({
   initialLocale,
   initialTheme,
+  showEntryGate = false,
 }: {
   initialLocale: Locale;
   initialTheme: Theme;
+  showEntryGate?: boolean;
 }) {
+  const [gateOpen, setGateOpen] = useState(showEntryGate);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [contactPanelOpen, setContactPanelOpen] = useState(false);
+
+  // Links diretos (ex.: /#projetos) pulam a tela de escolha.
+  useEffect(() => {
+    if (!gateOpen || !window.location.hash) return;
+    markEntered();
+    const id = requestAnimationFrame(() => setGateOpen(false));
+    return () => cancelAnimationFrame(id);
+  }, [gateOpen]);
+
+  const enterSite = () => {
+    markEntered();
+    setGateOpen(false);
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <SitePreferencesProvider
       initialLocale={initialLocale}
       initialTheme={initialTheme}
     >
+      {gateOpen && <EntryGate onEnter={enterSite} />}
+      <div inert={gateOpen} aria-hidden={gateOpen || undefined}>
       <LoadingScreen />
       <Navbar onRequestContact={() => setContactPanelOpen(true)} />
       <main className="pb-fab-safe">
@@ -55,6 +75,7 @@ export function HomeContent({
         onClose={() => setContactPanelOpen(false)}
       />
       <VirtualAgent hidden={!!selectedProject || contactPanelOpen} />
+      </div>
     </SitePreferencesProvider>
   );
 }
