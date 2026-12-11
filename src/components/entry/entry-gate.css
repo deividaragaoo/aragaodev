@@ -1,0 +1,128 @@
+/* Tela de entrada — direção de arte "Black de Natal Premium".
+   Estilos estruturais (sem elementos natalinos; esses ficam em src/seasonal). */
+.eg-root { font-family: var(--font-manrope), var(--font-geist-sans), system-ui, sans-serif; }
+
+.eg-bg {
+  background:
+    radial-gradient(70rem 40rem at 50% -12%, rgba(255, 91, 31, 0.13), transparent 70%),
+    radial-gradient(46rem 30rem at 0% 100%, rgba(255, 91, 31, 0.1), transparent 70%),
+    radial-gradient(46rem 30rem at 100% 100%, rgba(255, 91, 31, 0.1), transparent 70%),
+    #050505;
+}
+.eg-vignette { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.7) 100%); }
+.eg-floor {
+  background:
+    radial-gradient(60% 100% at 50% 100%, rgba(255, 91, 31, 0.2), transparent 70%),
+    linear-gradient(to top, rgba(255, 91, 31, 0.06), transparent);
+}
+
+.eg-title-light {
+  background: linear-gradient(180deg, #ffffff 20%, #b9b9c2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.eg-title-orange {
+  background: linear-gradient(180deg, #ffa24a 0%, #ff6a1a 55%, #e04400 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(255, 91, 31, 0.35));
+}
+.eg-orange-text {
+  background: linear-gradient(180deg, #ffa24a 0%, #ff6a1a 60%, #e04400 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Selo da campanha */
+.eg-seal {
+  border: 1.5px solid rgba(255, 122, 24, 0.85);
+  background: linear-gradient(180deg, rgba(255, 91, 31, 0.14), rgba(0, 0, 0, 0.55));
+  box-shadow: 0 0 0 1px rgba(255, 91, 31, 0.15), 0 0 26px rgba(255, 91, 31, 0.35), inset 0 0 18px rgba(255, 91, 31, 0.18);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.eg-seal:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 0 1px rgba(255, 91, 31, 0.3), 0 0 40px rgba(255, 91, 31, 0.5), inset 0 0 22px rgba(255, 91, 31, 0.25); }
+
+/* Painéis */
+.eg-panel {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, #15130f 0%, #0b0a09 55%, #080808 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 122, 24, 0.75), rgba(255, 255, 255, 0.1) 28%, rgba(255, 255, 255, 0.04) 60%, rgba(255, 122, 24, 0.6)) border-box;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 91, 31, 0.08);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.eg-panel--contact {
+  background:
+    radial-gradient(60% 70% at 78% 100%, rgba(255, 91, 31, 0.3), transparent 70%) padding-box,
+    linear-gradient(160deg, #1d1109 0%, #0d0805 55%, #080606 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 150, 60, 1), rgba(255, 122, 24, 0.35) 40%, rgba(255, 122, 24, 0.2) 60%, rgba(255, 150, 60, 0.95)) border-box;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65), 0 0 70px rgba(255, 91, 31, 0.22);
+}
+.eg-panel:hover { transform: translateY(-6px); box-shadow: 0 50px 100px rgba(0, 0, 0, 0.7), 0 0 80px rgba(255, 91, 31, 0.2); }
+.eg-panel-sheen { background: linear-gradient(115deg, rgba(255, 255, 255, 0.06), transparent 35%); }
+.eg-icon-tile {
+  border: 1px solid rgba(255, 122, 24, 0.45);
+  background: linear-gradient(160deg, rgba(255, 91, 31, 0.2), rgba(255, 91, 31, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.5);
+  color: #ff8a2a;
+}
+
+/* Botões */
+.eg-btn { position: relative; overflow: hidden; isolation: isolate; transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease; }
+.eg-btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  animation: eg-shine 5s ease-in-out infinite;
+}
+.eg-btn:hover { transform: translateY(-2px); }
+.eg-btn--outline {
+  border: 1.5px solid rgba(255, 122, 24, 0.85);
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 24px rgba(255, 91, 31, 0.22), inset 0 0 14px rgba(255, 91, 31, 0.1);
+}
+.eg-btn--outline:hover { box-shadow: 0 0 36px rgba(255, 91, 31, 0.45), inset 0 0 18px rgba(255, 91, 31, 0.18); }
+.eg-btn--solid {
+  background: linear-gradient(135deg, #ff8a2a 0%, #ff5b1f 55%, #e63e00 100%);
+  box-shadow: 0 10px 34px rgba(255, 91, 31, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.eg-btn--solid:hover { box-shadow: 0 14px 44px rgba(255, 91, 31, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4); filter: brightness(1.06); }
+
+/* Notebook em perspectiva */
+.eg-laptop { position: relative; width: 100%; perspective: 1300px; }
+.eg-laptop-inner { transform: rotateY(-22deg) rotateX(6deg) rotateZ(0.5deg); transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(255, 91, 31, 0.28)); }
+.eg-panel:hover .eg-laptop-inner { transform: rotateY(-16deg) rotateX(4deg) rotateZ(0.5deg) scale(1.03); }
+.eg-screen {
+  position: relative; aspect-ratio: 16 / 10; padding: 2.4%; border-radius: 12px 12px 4px 4px;
+  background: linear-gradient(160deg, #2b2b30, #0a0a0b);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.eg-screen-img { position: relative; width: 100%; height: 100%; border-radius: 4px; overflow: hidden; background: #0a0a0a; }
+.eg-screen-glare { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(118deg, rgba(255, 255, 255, 0.16), transparent 38%, transparent 70%, rgba(255, 140, 50, 0.12)); pointer-events: none; }
+.eg-deck {
+  position: relative; height: 16px; margin: 0 -5%;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #e4e4ea 0%, #9a9aa3 35%, #4a4a52 100%);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.2) inset;
+}
+.eg-deck::before { content: ""; position: absolute; left: 40%; right: 40%; top: 0; height: 5px; border-radius: 0 0 6px 6px; background: rgba(0, 0, 0, 0.35); }
+.eg-pedestal {
+  position: relative; height: 38px; margin: -4px -8% 0;
+  background: linear-gradient(180deg, #232326, #0a0a0b);
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  border-top: 2px solid rgba(255, 122, 24, 0.75);
+  filter: drop-shadow(0 0 14px rgba(255, 91, 31, 0.5));
+}
+
+/* Balão 3D */
+.eg-chat { position: relative; width: 100%; }
+.eg-chat-art { animation: eg-float 6s ease-in-out infinite; transition: transform 0.5s ease; }
+.eg-panel:hover .eg-chat-art { transform: translateY(-8px) scale(1.03); }
+
+/* Animações */
+@keyframes eg-shine { 0%, 62% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes eg-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes eg-sway { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(14deg); } }
+@keyframes eg-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .eg-btn::after, .eg-chat-art { animation: none; }
+  .eg-panel, .eg-laptop-inner, .eg-seal { transition: none; }
+}

@@ -6,7 +6,7 @@ import { seasonLogo } from "@/seasonal";
 
 interface BrandLogoProps {
   className?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   variant?: "default" | "nav";
 }
 
@@ -14,6 +14,7 @@ const sizeStyles = {
   sm: "h-8 sm:h-9",
   md: "h-10 sm:h-11",
   lg: "h-12 sm:h-14",
+  xl: "h-14 sm:h-[4.5rem] lg:h-[5.25rem]",
 };
 
 export function BrandLogo({ className, size = "md" }: BrandLogoProps) {

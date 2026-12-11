@@ -20,3 +20,7 @@ export const siteIcons: Metadata["icons"] = CHRISTMAS_ACTIVE
   : defaultIcons;
 
 export { SeasonalLayer } from "./SeasonalLayer";
+
+/** Peças sazonais da tela de entrada (vazias quando o tema está desligado). */
+export { GateDecor, SealHat, BubbleHat } from "./christmas/GateDecor";
+export { CHRISTMAS_ACTIVE } from "./christmas/config";

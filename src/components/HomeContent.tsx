@@ -12,6 +12,7 @@ import { ContactNamePanel } from "@/components/ui/ContactNamePanel";
 import { ProjectModal } from "@/components/ui/ProjectModal";
 import { EntryGate } from "@/components/entry/EntryGate";
 import { BlackNatalBanner, BlackNatalServices, BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
+import { BubbleHat, CHRISTMAS_ACTIVE, GateDecor, SealHat } from "@/seasonal";
 import { VirtualAgent } from "@/components/ui/VirtualAgent";
 import { SitePreferencesProvider } from "@/components/providers/SitePreferences";
 import type { Project } from "@/lib/data";
@@ -45,7 +46,14 @@ export function HomeContent({
     >
       {gateOpen && <EntryGate
           onEnter={() => enterSite()}
-          badge={<BlackNatalGateBadge onClick={() => enterSite(CAMPAIGN_ID)} />}
+          badge={
+            <BlackNatalGateBadge
+              onClick={() => enterSite(CAMPAIGN_ID)}
+              adornment={CHRISTMAS_ACTIVE ? <SealHat /> : null}
+            />
+          }
+          decor={CHRISTMAS_ACTIVE ? <GateDecor /> : null}
+          bubbleAdornment={CHRISTMAS_ACTIVE ? <BubbleHat /> : null}
         />}
       <div inert={gateOpen} aria-hidden={gateOpen || undefined}>
       <LoadingScreen />

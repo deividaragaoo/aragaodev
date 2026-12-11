@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="420" viewBox="0 0 460 420">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".24"/><stop offset=".5" stop-color="#ff9a4a" stop-opacity=".12"/><stop offset="1" stop-color="#ff5b1f" stop-opacity=".22"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0bd"/><stop offset=".45" stop-color="#ff8a2a"/><stop offset="1" stop-color="#b83c07"/></linearGradient>
+<radialGradient id="dot" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd2a0"/><stop offset="1" stop-color="#e8741f"/></radialGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#09090a"/></linearGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a18" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a18" stop-opacity="0"/></radialGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="230" cy="336" rx="205" ry="48" fill="url(#pool)"/>
+<ellipse cx="230" cy="352" rx="176" ry="34" fill="url(#slab)"/>
+<ellipse cx="230" cy="338" rx="176" ry="34" fill="#111114"/>
+<ellipse cx="230" cy="334" rx="168" ry="30" fill="url(#slab)" stroke="#ff7a18" stroke-width="3" stroke-opacity=".95"/>
+<ellipse cx="230" cy="334" rx="168" ry="30" fill="none" stroke="#ff9a4a" stroke-width="8" stroke-opacity=".35" filter="url(#blur)"/>
+<ellipse cx="230" cy="326" rx="120" ry="17" fill="none" stroke="#ff7a18" stroke-opacity=".45"/>
+<g>
+<path d="M104 88C104 62 124 46 150 46H318C344 46 364 62 364 88V206C364 232 344 248 318 248H210L150 296L160 248H150C124 248 104 232 104 206Z" fill="none" stroke="#ff5b1f" stroke-width="10" stroke-opacity=".55" filter="url(#blur)"/>
+<path d="M104 88C104 62 124 46 150 46H318C344 46 364 62 364 88V206C364 232 344 248 318 248H210L150 296L160 248H150C124 248 104 232 104 206Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M118 92C118 72 132 60 152 60H316" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+<path d="M350 100V200" fill="none" stroke="#ffb066" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="176" cy="148" r="22" fill="url(#dot)"/><circle cx="234" cy="148" r="22" fill="url(#dot)"/><circle cx="292" cy="148" r="22" fill="url(#dot)"/>
+</g></svg>

@@ -145,11 +145,22 @@ html[data-season="christmas"] .entry-gate::before {
   opacity: 0.8;
   animation: xmas-twinkle 3.6s ease-in-out infinite;
 }
-html[data-season="christmas"] .entry-gate-kicker::before { content: "✦ "; color: var(--xmas-gold); }
-html[data-season="christmas"] .entry-gate-kicker::after { content: " ✦"; color: var(--xmas-gold); }
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-snow { display: none; }
   .xmas-lights, html[data-season="christmas"] .entry-gate::before { animation: none; }
   .xmas-greeting { animation: none; }
 }
+
+/* Cenário da tela de entrada */
+.xmas-gate-pine { transform-origin: 0 0; animation: xmas-sway 11s ease-in-out infinite; filter: drop-shadow(0 0 40px rgba(255, 91, 31, 0.12)); }
+.xmas-gate-dust { opacity: 0.6; filter: blur(0.5px); box-shadow: 0 0 10px 2px rgba(255, 207, 122, 0.55); animation: xmas-dust 7s ease-in-out infinite; }
+@keyframes xmas-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(0.9deg); } }
+@keyframes xmas-dust { 0%, 100% { transform: translateY(0); opacity: 0.25; } 50% { transform: translateY(-14px); opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { .xmas-gate-pine, .xmas-gate-dust { animation: none; } }
+
+/* Gorros da tela de entrada */
+.eg-seal-hat { position: absolute; left: -22px; top: -26px; width: 56px; transform: scaleX(-1) rotate(-8deg); pointer-events: none; }
+@media (min-width: 640px) { .eg-seal-hat { left: -26px; top: -30px; width: 66px; } }
+.eg-chat-hat { position: absolute; left: 55%; top: -9%; width: 38%; transform: rotate(12deg); pointer-events: none; animation: eg-sway 7s ease-in-out infinite; transform-origin: 20% 90%; }
+@media (prefers-reduced-motion: reduce) { .eg-chat-hat { animation: none; } }

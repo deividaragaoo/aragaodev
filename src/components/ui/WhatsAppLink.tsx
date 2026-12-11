@@ -3,7 +3,7 @@
 import { contact } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-function WhatsAppIcon({ className }: { className?: string }) {
+export function WhatsAppIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
