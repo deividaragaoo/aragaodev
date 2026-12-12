@@ -2,34 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { ProjectCover } from "@/components/portfolio/ProjectCover";
+import "@/components/portfolio/portfolio.css";
 import { usePreferences } from "@/components/providers/SitePreferences";
 
 interface HeroClientsProps {
   onProjectSelect: (project: Project) => void;
-}
-
-function isLightBackground(color?: string) {
-  if (!color) return false;
-
-  const hex = color.replace("#", "");
-  const normalized =
-    hex.length === 3 ? hex.split("").map((channel) => channel + channel).join("") : hex;
-
-  if (normalized.length !== 6) return false;
-
-  const r = Number.parseInt(normalized.slice(0, 2), 16);
-  const g = Number.parseInt(normalized.slice(2, 4), 16);
-  const b = Number.parseInt(normalized.slice(4, 6), 16);
-
-  return 0.299 * r + 0.587 * g + 0.114 * b > 180;
-}
-
-function getCardLogo(project: Project) {
-  return project.heroImage ?? project.image;
 }
 
 export function HeroClients({ onProjectSelect }: HeroClientsProps) {
@@ -120,62 +101,29 @@ export function HeroClients({ onProjectSelect }: HeroClientsProps) {
           ref={scrollRef}
           className="flex justify-start gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-3 lg:justify-center lg:overflow-x-visible [&::-webkit-scrollbar]:hidden"
         >
-          {projects.map((project, index) => {
-            const lightBg = isLightBackground(project.imageBg);
-            const imageSrc = getCardLogo(project);
-            const isCover = project.imageFit === "cover" && !project.heroImage;
-            const isWideLogo = project.heroImageAspect === "wide";
-
-            return (
-              <motion.button
-                key={project.id}
-                type="button"
-                data-client-card
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + index * 0.06, duration: 0.5 }}
-                onClick={() => onProjectSelect(project)}
-                className="group flex h-[148px] min-w-[132px] shrink-0 snap-center flex-col overflow-hidden rounded-2xl border border-border transition-all duration-300 hover:-translate-y-1 hover:border-[#ff5b1f]/30 hover:shadow-[0_16px_40px_rgba(255,91,31,0.1)] sm:h-[156px] sm:min-w-[148px] lg:shrink"
-                style={{ backgroundColor: project.imageBg ?? "#0a0a0a" }}
-                aria-label={`${t.clients.viewProject} ${project.title}`}
-              >
-                <div className={cn("flex flex-1 items-center justify-center", isCover ? "relative min-h-0" : "px-3 pt-3 sm:px-4 sm:pt-4")}>
-                  <div
-                    className={cn(
-                      "relative flex items-center justify-center",
-                      isCover
-                        ? "absolute inset-0"
-                        : isWideLogo
-                          ? "h-11 w-[88px] sm:h-12 sm:w-[96px]"
-                          : "h-14 w-14 sm:h-[60px] sm:w-[60px]"
-                    )}
-                  >
-                    <Image
-                      src={imageSrc}
-                      alt={project.title}
-                      fill
-                      quality={100}
-                      unoptimized
-                      sizes="148px"
-                      className={cn(
-                        "transition-transform duration-500 group-hover:scale-[1.04]",
-                        isCover ? "object-cover object-left-top" : "object-contain object-center"
-                      )}
-                    />
-                  </div>
-                </div>
-
-                <p
-                  className={cn(
-                    "line-clamp-2 px-3 pb-3 text-left text-[11px] font-semibold leading-snug tracking-[-0.02em] sm:px-3.5 sm:pb-3.5 sm:text-xs",
-                    lightBg ? "text-zinc-800" : "text-white/75"
-                  )}
-                >
-                  {project.title}
-                </p>
-              </motion.button>
-            );
-          })}
+          {projects.map((project, index) => (
+            <motion.button
+              key={project.id}
+              type="button"
+              data-client-card
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 + index * 0.06, duration: 0.5 }}
+              onClick={() => onProjectSelect(project)}
+              className="pf-card group flex min-w-[148px] shrink-0 snap-center flex-col rounded-2xl sm:min-w-[164px] lg:min-w-0 lg:flex-1 lg:shrink"
+              aria-label={`${t.clients.viewProject} ${project.title}`}
+            >
+              <ProjectCover
+                project={project}
+                sizes="170px"
+                className="aspect-[16/10] w-full"
+                laptopClassName="w-[88%]"
+              />
+              <p className="line-clamp-2 min-h-[2.9rem] px-3 py-2.5 text-left text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-white/85 sm:text-xs">
+                {project.title}
+              </p>
+            </motion.button>
+          ))}
         </div>
       </div>
     </motion.div>

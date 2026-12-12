@@ -55,12 +55,18 @@ export type Project = {
   imageBg?: string;
   heroImage?: string;
   heroImageAspect?: "square" | "wide";
+  /** Tela padronizada (16:10) exibida nos mockups do portfólio. */
+  screen: string;
+  /** Cor de acento da marca (usada apenas como brilho sutil). */
+  accent: string;
   gallery: ProjectGalleryItem[];
 };
 
 export const projects: Project[] = [
   {
     id: "sistema-adegas",
+    screen: "/projects/sistema-adegas/cover.webp",
+    accent: "#d4a24a",
     title: "Sistema para Adegas",
     category: "Sistema de Gestão",
     description:
@@ -87,6 +93,8 @@ export const projects: Project[] = [
   },
   {
     id: "partiu-pizza",
+    screen: "/projects/partiu-pizza/screen.webp",
+    accent: "#ff7a18",
     title: "#PartiuPizza",
     category: "Delivery",
     description:
@@ -112,6 +120,8 @@ export const projects: Project[] = [
   },
   {
     id: "pizzaria-carioca",
+    screen: "/projects/pizzaria-carioca/screen.webp",
+    accent: "#e53935",
     title: "Pizzaria Carioca",
     category: "Cardápio Digital",
     description:
@@ -137,6 +147,8 @@ export const projects: Project[] = [
   },
   {
     id: "pierre-onassis",
+    screen: "/projects/pierre-onassis/screen.webp",
+    accent: "#aeb4c4",
     title: "Pierre Onassis",
     category: "Landing Page",
     description:
@@ -164,6 +176,8 @@ export const projects: Project[] = [
   },
   {
     id: "bruno-toquinho",
+    screen: "/projects/bruno-toquinho/screen.webp",
+    accent: "#4f6bff",
     title: "Bruno Toquinho",
     category: "Landing Page",
     description:
@@ -189,6 +203,8 @@ export const projects: Project[] = [
   },
   {
     id: "mana-pizzaria",
+    screen: "/projects/mana-pizzaria/screen.webp",
+    accent: "#2fb36d",
     title: "Mana Pizzaria",
     category: "Sistema Administrativo",
     description:
@@ -214,6 +230,8 @@ export const projects: Project[] = [
   },
   {
     id: "sistema-concessionarias",
+    screen: "/projects/sistema-concessionarias/cover.webp",
+    accent: "#3b82c4",
     title: "Sistema para Concessionárias",
     category: "Sistema Automotivo",
     description:
