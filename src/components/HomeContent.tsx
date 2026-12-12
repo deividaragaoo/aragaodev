@@ -9,13 +9,11 @@ import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ContactNamePanel } from "@/components/ui/ContactNamePanel";
-import { ProjectModal } from "@/components/ui/ProjectModal";
 import { EntryGate } from "@/components/entry/EntryGate";
 import { BlackNatalBanner, BlackNatalServices, BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
 import { BubbleHat, CHRISTMAS_ACTIVE, GateDecor, SealHat } from "@/seasonal";
 import { VirtualAgent } from "@/components/ui/VirtualAgent";
 import { SitePreferencesProvider } from "@/components/providers/SitePreferences";
-import type { Project } from "@/lib/data";
 import type { Locale, Theme } from "@/lib/i18n";
 
 export function HomeContent({
@@ -28,7 +26,6 @@ export function HomeContent({
   showEntryGate?: boolean;
 }) {
   const [gateOpen, setGateOpen] = useState(showEntryGate);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [contactPanelOpen, setContactPanelOpen] = useState(false);
 
   const enterSite = (targetId?: string) => {
@@ -60,29 +57,20 @@ export function HomeContent({
       <Navbar onRequestContact={() => setContactPanelOpen(true)} />
       <main className="pb-fab-safe">
         <Hero
-          onProjectSelect={setSelectedProject}
           onRequestContact={() => setContactPanelOpen(true)}
         />
         <BlackNatalBanner />
         <BlackNatalServices />
-        <Projects onProjectSelect={setSelectedProject} />
+        <Projects />
         <Services />
         <FinalCTA onRequestContact={() => setContactPanelOpen(true)} />
       </main>
       <Footer onRequestContact={() => setContactPanelOpen(true)} />
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onRequestContact={() => {
-          setSelectedProject(null);
-          setContactPanelOpen(true);
-        }}
-      />
       <ContactNamePanel
         open={contactPanelOpen}
         onClose={() => setContactPanelOpen(false)}
       />
-      <VirtualAgent hidden={!!selectedProject || contactPanelOpen} />
+      <VirtualAgent hidden={contactPanelOpen} />
       </div>
     </SitePreferencesProvider>
   );

@@ -16,11 +16,6 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
 }
-.pf-card:hover, .pf-card:focus-visible {
-  transform: translateY(-5px);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 44px rgba(255, 91, 31, 0.16);
-}
-.pf-card:focus-visible { outline: 2px solid #ff7a18; outline-offset: 3px; }
 
 .pf-cover {
   position: relative; overflow: hidden; --accent: #ff7a18;
@@ -41,11 +36,7 @@
   border: 1px solid rgba(255, 122, 24, 0.45); background: rgba(255, 91, 31, 0.06);
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
-.pf-card:hover .pf-arrow, .pf-feature:hover .pf-arrow-link {
-  background: rgba(255, 91, 31, 0.18); border-color: rgba(255, 122, 24, 0.9); box-shadow: 0 0 22px rgba(255, 91, 31, 0.4);
-}
 .pf-link { display: inline-flex; align-items: center; gap: 4px; color: #ff7a18; font-weight: 700; transition: gap 0.3s ease, color 0.3s ease; }
-.pf-card:hover .pf-link { gap: 8px; color: #ff9a4a; }
 
 /* Notebook (mockup reutilizável) */
 .pf-laptop { position: relative; perspective: 1200px; }
@@ -54,7 +45,6 @@
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(255, 91, 31, 0.22));
 }
-.pf-card:hover .pf-laptop-inner, .pf-feature:hover .pf-laptop-inner { transform: rotateY(calc(var(--ry, 14deg) - 4deg)) rotateX(calc(var(--rx, 4deg) - 1deg)) scale(1.03); }
 .pf-screen {
   position: relative; aspect-ratio: 16 / 10; padding: 2.6%; border-radius: 9px 9px 3px 3px;
   background: linear-gradient(160deg, #2c2c31, #0a0a0b);
@@ -82,8 +72,6 @@
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 60px rgba(255, 91, 31, 0.1);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
 }
-.pf-feature:hover { transform: translateY(-4px); box-shadow: 0 48px 100px rgba(0, 0, 0, 0.6), 0 0 80px rgba(255, 91, 31, 0.18); }
-.pf-feature:focus-visible { outline: 2px solid #ff7a18; outline-offset: 3px; }
 .pf-stone {
   height: 26px; margin: -2px -9% 0; clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
   background: linear-gradient(180deg, #2a2724, #0c0b0a); border-top: 2px solid rgba(255, 122, 24, 0.55);
@@ -92,5 +80,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pf-card, .pf-feature, .pf-laptop-inner, .pf-arrow, .pf-link { transition: none; }
-  .pf-card:hover, .pf-feature:hover { transform: none; }
+
 }

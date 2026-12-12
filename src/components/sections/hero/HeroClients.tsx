@@ -3,17 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
-import { projects, type Project } from "@/lib/data";
+import { projects } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { ProjectCover } from "@/components/portfolio/ProjectCover";
 import "@/components/portfolio/portfolio.css";
 import { usePreferences } from "@/components/providers/SitePreferences";
 
-interface HeroClientsProps {
-  onProjectSelect: (project: Project) => void;
-}
-
-export function HeroClients({ onProjectSelect }: HeroClientsProps) {
+export function HeroClients() {
   const { t } = usePreferences();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -102,16 +98,13 @@ export function HeroClients({ onProjectSelect }: HeroClientsProps) {
           className="flex justify-start gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-3 lg:justify-center lg:overflow-x-visible [&::-webkit-scrollbar]:hidden"
         >
           {projects.map((project, index) => (
-            <motion.button
+            <motion.div
               key={project.id}
-              type="button"
               data-client-card
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 + index * 0.06, duration: 0.5 }}
-              onClick={() => onProjectSelect(project)}
               className="pf-card group flex min-w-[148px] shrink-0 snap-center flex-col rounded-2xl sm:min-w-[164px] lg:min-w-0 lg:flex-1 lg:shrink"
-              aria-label={`${t.clients.viewProject} ${project.title}`}
             >
               <ProjectCover
                 project={project}
@@ -122,7 +115,7 @@ export function HeroClients({ onProjectSelect }: HeroClientsProps) {
               <p className="line-clamp-2 min-h-[2.9rem] px-3 py-2.5 text-left text-[11.5px] font-semibold leading-snug tracking-[-0.01em] text-white/85 sm:text-xs">
                 {project.title}
               </p>
-            </motion.button>
+            </motion.div>
           ))}
         </div>
       </div>

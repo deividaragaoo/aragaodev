@@ -8,10 +8,6 @@ import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { FeaturedProject } from "@/components/portfolio/FeaturedProject";
 import "@/components/portfolio/portfolio.css";
 
-interface ProjectsProps {
-  onProjectSelect: (project: Project) => void;
-}
-
 const FEATURED_ID = "sistema-adegas";
 
 const copy = {
@@ -21,8 +17,6 @@ const copy = {
     accent: "negócios.",
     subtitle:
       "Experiências digitais desenvolvidas para marcas e empresas reais, com foco em performance, gestão e resultados.",
-    viewProject: "Ver projeto",
-    discover: "Conhecer projeto",
     shorts: {
       "sistema-adegas":
         "Plataforma inteligente para gestão de adegas, com controle de estoque, vendas, pedidos e financeiro em um único ambiente.",
@@ -40,8 +34,6 @@ const copy = {
     accent: "businesses.",
     subtitle:
       "Digital experiences built for real brands and companies, focused on performance, management and results.",
-    viewProject: "View project",
-    discover: "Discover project",
     shorts: {
       "sistema-adegas":
         "Intelligent cellar platform with inventory, sales, orders and financial control in a single environment.",
@@ -63,7 +55,7 @@ function useProjectText(locale: Locale) {
   });
 }
 
-export function Projects({ onProjectSelect }: ProjectsProps) {
+export function Projects() {
   const { locale } = usePreferences();
   const t = copy[locale];
   const textOf = useProjectText(locale);
@@ -85,9 +77,7 @@ export function Projects({ onProjectSelect }: ProjectsProps) {
                 project={project}
                 category={txt.category}
                 description={txt.description}
-                cta={t.viewProject}
                 index={index}
-                onSelect={onProjectSelect}
               />
             );
           })}
@@ -98,8 +88,6 @@ export function Projects({ onProjectSelect }: ProjectsProps) {
             project={featured}
             category={ft.category}
             description={ft.description}
-            cta={t.discover}
-            onSelect={onProjectSelect}
           />
         </div>
       </div>

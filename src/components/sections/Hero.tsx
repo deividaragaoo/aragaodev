@@ -9,7 +9,6 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import { type Project } from "@/lib/data";
 import { HeroClients } from "@/components/sections/hero/HeroClients";
 import { HeroDashboard } from "@/components/sections/hero/HeroDashboard";
 import { usePreferences } from "@/components/providers/SitePreferences";
@@ -28,11 +27,10 @@ const stagger = {
 const benefitIcons = [Palette, Zap, Users, Rocket];
 
 interface HeroProps {
-  onProjectSelect: (project: Project) => void;
   onRequestContact: () => void;
 }
 
-export function Hero({ onProjectSelect, onRequestContact }: HeroProps) {
+export function Hero({ onRequestContact }: HeroProps) {
   const { t } = usePreferences();
   const benefits = t.hero.benefits.map((label, index) => ({
     label,
@@ -141,7 +139,7 @@ export function Hero({ onProjectSelect, onRequestContact }: HeroProps) {
           </motion.div>
         </div>
 
-        <HeroClients onProjectSelect={onProjectSelect} />
+        <HeroClients />
       </div>
     </section>
   );

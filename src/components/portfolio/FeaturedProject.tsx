@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { LaptopFrame } from "./ProjectCover";
 import "./portfolio.css";
@@ -10,12 +9,10 @@ interface FeaturedProjectProps {
   project: Project;
   category: string;
   description: string;
-  cta: string;
-  onSelect: (project: Project) => void;
 }
 
 /** Painel de destaque: notebook grande à esquerda, texto à direita. */
-export function FeaturedProject({ project, category, description, cta, onSelect }: FeaturedProjectProps) {
+export function FeaturedProject({ project, category, description }: FeaturedProjectProps) {
   const reduce = useReducedMotion();
   const alt = project.gallery[0]?.alt ?? `Tela do projeto ${project.title}`;
   return (
@@ -25,12 +22,7 @@ export function FeaturedProject({ project, category, description, cta, onSelect 
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
-      <button
-        type="button"
-        onClick={() => onSelect(project)}
-        aria-label={`${cta}: ${project.title}`}
-        className="pf-feature grid w-full grid-cols-1 items-center gap-6 p-6 text-left sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:p-12"
-      >
+      <div className="pf-feature grid w-full grid-cols-1 items-center gap-6 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:p-12">
         <div className="relative mx-auto w-full max-w-[640px] lg:max-w-none">
           <LaptopFrame
             src={project.screen}
@@ -49,12 +41,8 @@ export function FeaturedProject({ project, category, description, cta, onSelect 
             {project.title}
           </h3>
           <p className="mt-4 max-w-md text-[15px] font-normal leading-relaxed text-white/70 sm:text-base">{description}</p>
-          <span className="pf-link pf-arrow-link mt-7 text-[16px] sm:text-[17px]">
-            {cta}
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
         </div>
-      </button>
+      </div>
     </motion.article>
   );
 }
