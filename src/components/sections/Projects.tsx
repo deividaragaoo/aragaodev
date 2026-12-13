@@ -8,18 +8,19 @@ import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { FeaturedProject } from "@/components/portfolio/FeaturedProject";
 import "@/components/portfolio/portfolio.css";
 
-const FEATURED_ID = "sistema-adegas";
+const FEATURED_ID = "argo-pdv";
 
 const copy = {
   pt: {
     eyebrow: "PORTFÓLIO / SELEÇÃO DE PROJETOS",
     title: "Projetos que transformam",
     accent: "negócios.",
+    discover: "Conhecer projeto",
     subtitle:
       "Experiências digitais desenvolvidas para marcas e empresas reais, com foco em performance, gestão e resultados.",
     shorts: {
-      "sistema-adegas":
-        "Plataforma inteligente para gestão de adegas, com controle de estoque, vendas, pedidos e financeiro em um único ambiente.",
+      "argo-pdv":
+        "Sistema completo de gestão comercial, com PDV, controle de estoque, vendas, financeiro e relatórios em um único ambiente.",
       "partiu-pizza": "Delivery de pizzas com cardápio digital e pedidos no mobile.",
       "pizzaria-carioca": "Cardápio digital premium para pizzaria tradicional.",
       "pierre-onassis": "Landing page cinematográfica para produtor musical.",
@@ -32,11 +33,12 @@ const copy = {
     eyebrow: "PORTFOLIO / SELECTED PROJECTS",
     title: "Projects that transform",
     accent: "businesses.",
+    discover: "Discover project",
     subtitle:
       "Digital experiences built for real brands and companies, focused on performance, management and results.",
     shorts: {
-      "sistema-adegas":
-        "Intelligent cellar platform with inventory, sales, orders and financial control in a single environment.",
+      "argo-pdv":
+        "Complete business management system with POS, inventory control, sales, finance and reports in a single environment.",
       "partiu-pizza": "Pizza delivery with a digital menu and mobile ordering.",
       "pizzaria-carioca": "Premium digital menu for a traditional pizzeria.",
       "pierre-onassis": "Cinematic landing page for a music producer.",
@@ -88,6 +90,7 @@ export function Projects() {
             project={featured}
             category={ft.category}
             description={ft.description}
+            cta={t.discover}
           />
         </div>
       </div>

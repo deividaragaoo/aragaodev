@@ -59,30 +59,35 @@ export type Project = {
   screen: string;
   /** Cor de acento da marca (usada apenas como brilho sutil). */
   accent: string;
+  /** Logomarca oficial (opcional) e nome em duas partes: [branco, laranja]. */
+  logo?: string;
+  wordmark?: [string, string];
   gallery: ProjectGalleryItem[];
 };
 
 export const projects: Project[] = [
   {
-    id: "sistema-adegas",
-    screen: "/projects/sistema-adegas/cover.webp",
-    accent: "#d4a24a",
-    title: "Sistema para Adegas",
+    id: "argo-pdv",
+    screen: "/projects/argo-pdv/screen.webp",
+    accent: "#ff6a00",
+    logo: "/projects/argo-pdv/logo.webp",
+    wordmark: ["ARGO", "PDV"],
+    title: "ARGO PDV",
     category: "Sistema de Gestão",
     description:
-      "Plataforma inteligente para gestão de adegas, com controle de estoque, vendas, pedidos, produtos e acompanhamento financeiro em um único ambiente.",
-    tags: ["Next.js", "Dashboard", "Gestão"],
-    gradient: "from-amber-500/30 via-yellow-700/20 to-stone-900/20",
-    image: "/projects/sistema-adegas/cover.webp",
-    imageFit: "cover",
+      "Sistema completo de gestão comercial, com PDV, controle de estoque, vendas, financeiro e relatórios em um único ambiente.",
+    tags: ["Next.js", "PDV", "Gestão"],
+    gradient: "from-orange-500/30 via-orange-700/20 to-stone-900/20",
+    image: "/projects/argo-pdv/logo.webp",
+    imageFit: "contain",
     imageBg: "#0e0c0a",
-    heroImage: "/projects/sistema-adegas/icon.webp",
+    heroImage: "/projects/argo-pdv/logo.webp",
     url: "",
     metrics: { Módulos: "7", Tipo: "Gestão", Foco: "Operação" },
     gallery: [
       {
-        src: "/projects/sistema-adegas/cover.webp",
-        alt: "Dashboard do sistema de gestão para adegas",
+        src: "/projects/argo-pdv/screen.webp",
+        alt: "Dashboard do ARGO PDV, sistema de gestão comercial",
         caption: "Painel de gestão",
         fit: "cover",
         bg: "#0e0c0a",

@@ -59,17 +59,17 @@ const metricLabels = {
 } as const;
 
 const projectCopy = {
-  "sistema-adegas": {
+  "argo-pdv": {
     pt: {
       category: "Sistema de Gestão",
       description:
-        "Plataforma inteligente para gestão de adegas, com controle de estoque, vendas, pedidos, produtos e acompanhamento financeiro em um único ambiente.",
+        "Sistema completo de gestão comercial, com PDV, controle de estoque, vendas, financeiro e relatórios em um único ambiente.",
       caption: "Painel de gestão",
     },
     en: {
       category: "Management System",
       description:
-        "Intelligent platform for cellar management, with inventory, sales, orders, products, and financial tracking in a single environment.",
+        "Complete business management system with POS, inventory control, sales, finance and reports in a single environment.",
       caption: "Management dashboard",
     },
   },
