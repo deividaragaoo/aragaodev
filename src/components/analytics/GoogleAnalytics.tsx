@@ -4,14 +4,16 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+// O ID de métricas é público (aparece no código da página). A variável de ambiente, se definida, tem prioridade.
+const DEFAULT_GA_ID = "G-6CD0NKDDVS";
+const GA_ID = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "").trim() || DEFAULT_GA_ID;
 const VALID_ID = /^G-[A-Z0-9]{6,}$/;
 
 type Gtag = (...args: unknown[]) => void;
 
 /**
- * Google Analytics 4. Só é carregado quando NEXT_PUBLIC_GA_MEASUREMENT_ID está definido
- * (formato G-XXXXXXXXXX) e nunca no painel /admin. Sem o ID, não faz nada.
+ * Google Analytics 4. Usa o ID G-6CD0NKDDVS (ou NEXT_PUBLIC_GA_MEASUREMENT_ID, se definido).
+ * Nunca carrega no painel /admin; ID inválido desativa o carregamento.
  */
 export function GoogleAnalytics() {
   const pathname = usePathname();

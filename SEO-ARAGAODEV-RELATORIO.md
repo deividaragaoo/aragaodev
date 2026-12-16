@@ -139,9 +139,8 @@ Não validado: o teste de dados estruturados do Google (Rich Results Test) exige
 
 ## 10. Google Analytics 4
 
-- Componente `src/components/analytics/GoogleAnalytics.tsx`, carregado no layout raiz com `next/script` (`afterInteractive`, não bloqueia a renderização).
-- Ativa **somente** quando a variável `NEXT_PUBLIC_GA_MEASUREMENT_ID` (formato `G-XXXXXXXXXX`) está definida; sem ela nada é carregado. Nunca carrega em `/admin`.
-- Eventos de conversão: `click_whatsapp`, `click_email`, `click_argo_pdv`. Pageview automático do GA4.
-- Testado localmente com ID de teste (script presente na home, ausente no `/admin/login`) e sem ID (nenhum script). **Não testado com um ID real**: depende da sua propriedade GA4.
-- Pendente (você): criar a propriedade/fluxo de dados Web no GA4, copiar o ID de métricas, cadastrar `NEXT_PUBLIC_GA_MEASUREMENT_ID` na Vercel (Settings → Environment Variables) e fazer um novo deploy (a variável é incorporada no build). Depois confira em GA4 → Relatórios → Tempo real.
-- LGPD: o GA4 usa cookies. Avalie um aviso de consentimento/política de privacidade; não foi implementado banner.
+- Componente `src/components/analytics/GoogleAnalytics.tsx`, carregado no layout raiz com `next/script` (`afterInteractive`).
+- ID de métricas **G-6CD0NKDDVS** definido no código (é público); `NEXT_PUBLIC_GA_MEASUREMENT_ID`, se existir, tem prioridade. Nunca carrega em `/admin`.
+- Eventos: pageview automático + `click_whatsapp`, `click_email`, `click_argo_pdv`.
+- Testado: script e `dataLayer` presentes na home, ausentes no `/admin/login`. O recebimento dos dados no GA4 não pôde ser testado daqui (rede do ambiente bloqueia o Google Tag Manager): confirme em GA4 → Relatórios → Tempo real.
+- LGPD: o GA4 usa cookies; avalie aviso de consentimento/política de privacidade (não implementado).
