@@ -33,7 +33,7 @@ const linkClassName =
   "flex min-h-[44px] items-center text-[15px] text-muted transition-colors hover:text-foreground sm:min-h-0 sm:py-1.5 sm:text-sm";
 
 export function Footer({ onRequestContact }: { onRequestContact: () => void }) {
-  const { t } = usePreferences();
+  const { t, locale } = usePreferences();
   const companyLinks = [
     { label: t.nav.projects, href: "#projetos" },
     { label: t.nav.services, href: "#servicos" },
@@ -130,6 +130,10 @@ export function Footer({ onRequestContact }: { onRequestContact: () => void }) {
               © {new Date().getFullYear()} Aragão Dev
             </p>
             <p className="text-xs font-light text-subtle">
+              <Link href="/privacidade" className="underline-offset-2 hover:underline">
+                {locale === "en" ? "Privacy Policy" : "Política de Privacidade"}
+              </Link>
+              {" · "}
               {t.footer.nationwide}
             </p>
           </div>

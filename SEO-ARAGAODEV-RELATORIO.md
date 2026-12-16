@@ -143,4 +143,6 @@ Não validado: o teste de dados estruturados do Google (Rich Results Test) exige
 - ID de métricas **G-6CD0NKDDVS** definido no código (é público); `NEXT_PUBLIC_GA_MEASUREMENT_ID`, se existir, tem prioridade. Nunca carrega em `/admin`.
 - Eventos: pageview automático + `click_whatsapp`, `click_email`, `click_argo_pdv`.
 - Testado: script e `dataLayer` presentes na home, ausentes no `/admin/login`. O recebimento dos dados no GA4 não pôde ser testado daqui (rede do ambiente bloqueia o Google Tag Manager): confirme em GA4 → Relatórios → Tempo real.
-- LGPD: o GA4 usa cookies; avalie aviso de consentimento/política de privacidade (não implementado).
+- **LGPD / consentimento (implementado):** o GA4 agora só carrega **depois que o visitante clica em "Aceitar"** no aviso de cookies (`CookieBanner.tsx`); "Recusar" não carrega nada. A escolha fica no navegador (`localStorage`, chave `aragao-consent`) e pode ser alterada em `/privacidade`. O aviso aparece depois da tela de entrada, em PT/EN, e não aparece em `/admin`.
+- **Política de Privacidade:** nova página pública `/privacidade` (no sitemap, link no rodapé). Texto baseado só nos dados reais tratados (GA4, contato por WhatsApp/e-mail, preferências); **é um modelo que deve ser revisado por um profissional jurídico** — não informa CNPJ nem endereço por não estarem confirmados. Só em português.
+- Consequência esperada: visitantes que recusam (ou ignoram) o aviso não aparecem no GA4; os números serão menores que o tráfego real.

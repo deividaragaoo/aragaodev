@@ -1,8 +1,9 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { readConsent, subscribeConsent } from "@/lib/consent";
 
 // O ID de métricas é público (aparece no código da página). A variável de ambiente, se definida, tem prioridade.
 const DEFAULT_GA_ID = "G-6CD0NKDDVS";
@@ -13,11 +14,12 @@ type Gtag = (...args: unknown[]) => void;
 
 /**
  * Google Analytics 4. Usa o ID G-6CD0NKDDVS (ou NEXT_PUBLIC_GA_MEASUREMENT_ID, se definido).
- * Nunca carrega no painel /admin; ID inválido desativa o carregamento.
+ * Só carrega após o visitante aceitar os cookies de análise (LGPD). Nunca carrega no painel /admin; ID inválido desativa o carregamento.
  */
 export function GoogleAnalytics() {
   const pathname = usePathname();
-  const enabled = !!GA_ID && VALID_ID.test(GA_ID) && !pathname.startsWith("/admin");
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
+  const enabled = consent === "granted" && !!GA_ID && VALID_ID.test(GA_ID) && !pathname.startsWith("/admin");
 
   useEffect(() => {
     if (!enabled) return;
