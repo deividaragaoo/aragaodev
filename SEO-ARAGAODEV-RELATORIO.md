@@ -119,3 +119,20 @@ Uma busca pública por "AragãoDev Feira de Santana" não retornou perfil da emp
 - [ ] Solicitar indexação da home — **você**
 - [ ] Criar/reivindicar Perfil da Empresa — **você**
 - [ ] Testar compartilhamento no WhatsApp/LinkedIn (cache de pré-visualização)
+
+## 9. Resultados pós-publicação (commit `b9cf019`, produção)
+
+Validado diretamente em https://www.aragaodev.com/ :
+- `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/opengraph-image.png` → HTTP 200.
+- `<title>` e `<link rel="canonical">` corretos; `aragaodev.com` → 308 → `www`.
+- Tela de entrada abre/fecha normalmente, 1 único `h1`, sem erros de console; portfólio sem imagens quebradas em 1440/1024/820/390 px.
+
+Lighthouse 13 (local, contra produção):
+
+| | Performance | Acess. | Boas práticas | SEO | FCP | LCP | TBT | CLS | Peso |
+|---|---|---|---|---|---|---|---|---|---|
+| Mobile antes → depois | 95 → 100 | 100 → 100 | 100 → 100 | 100 → 100 | 1,2 → 1,1 s | 1,6 → 1,4 s | 240 → 90 ms | 0 → 0 | 488 → 475 KiB |
+| Desktop antes → depois | 100 → 100 | 100 → 100 | 100 → 100 | 100 → 100 | 0,3 → 0,3 s | 0,4 → 0,4 s | 10 → 10 ms | 0 → 0 | 519 → 501 KiB |
+
+Observação: nenhuma otimização de código de performance foi necessária (já estava em 95–100). A melhora no mobile está dentro da variação normal entre execuções; não a atribuo às mudanças de SEO. INP depende de dados reais de usuários (Search Console → Core Web Vitals).
+Não validado: o teste de dados estruturados do Google (Rich Results Test) exige acesso à ferramenta; o JSON-LD foi verificado apenas como JSON válido com tipos schema.org corretos.
