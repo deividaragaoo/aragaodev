@@ -5,6 +5,7 @@ import { htmlLang, parseLocale, parseTheme } from "@/lib/i18n";
 import { PREFERENCE_SCRIPT } from "@/lib/preferences-script";
 import { SeasonalLayer, season, siteIcons } from "@/seasonal";
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { JsonLd } from "./json-ld";
 import "./globals.css";
 
@@ -98,6 +99,7 @@ export default async function RootLayout({
         <JsonLd />
         {children}
         <SeasonalLayer />
+        <GoogleAnalytics />
       </body>
     </html>
   );
