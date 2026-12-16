@@ -82,7 +82,7 @@ export const projects: Project[] = [
     imageFit: "contain",
     imageBg: "#0e0c0a",
     heroImage: "/projects/argo-pdv/logo.webp",
-    url: "",
+    url: "https://argopdv.com.br",
     metrics: { Módulos: "7", Tipo: "Gestão", Foco: "Operação" },
     gallery: [
       {
