@@ -2,9 +2,9 @@
 export const SITE_URL = "https://www.aragaodev.com";
 export const SITE_NAME = "AragãoDev";
 
-export const SITE_TITLE = "AragãoDev | Desenvolvimento de Sites, Sistemas e Soluções Digitais";
+export const SITE_TITLE = "AragãoDev | Sites, Sistemas e Tecnologia";
 export const SITE_DESCRIPTION =
-  "Desenvolvemos sites profissionais, sistemas personalizados, aplicativos e automações empresariais. Soluções digitais para negócios em Feira de Santana e em todo o Brasil.";
+  "A AragãoDev é uma empresa de tecnologia especializada em criar soluções digitais para empresas. Desenvolvemos sites profissionais, sistemas personalizados, aplicativos e plataformas SaaS, além de automações que simplificam processos e impulsionam negócios. Unimos tecnologia, estratégia e design para transformar ideias em soluções eficientes.";
 
 export const SITE_LOCALITY = { city: "Feira de Santana", region: "BA", country: "BR" };
 

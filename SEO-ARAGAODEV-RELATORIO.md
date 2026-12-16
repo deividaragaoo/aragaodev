@@ -47,8 +47,8 @@ O PageSpeed Insights público estava sem cota (HTTP 429) no momento; por isso us
 
 Há **uma** página pública, então há um único conjunto de metadados (exclusivo por definição).
 
-- Title: `AragãoDev | Desenvolvimento de Sites, Sistemas e Soluções Digitais`
-- Description: `Desenvolvemos sites profissionais, sistemas personalizados, aplicativos e automações empresariais. Soluções digitais para negócios em Feira de Santana e em todo o Brasil.`
+- Title: `AragãoDev | Sites, Sistemas e Tecnologia`
+- Description: `A AragãoDev é uma empresa de tecnologia especializada em criar soluções digitais para empresas. Desenvolvemos sites profissionais, sistemas personalizados, aplicativos e plataformas SaaS, além de automações que simplificam processos e impulsionam negócios. Unimos tecnologia, estratégia e design para transformar ideias em soluções eficientes.` (definidos em `src/app/page.tsx` a partir de `src/lib/site.ts`; o layout raiz não define mais descrição/OG/canonical, para que nenhuma rota herde metadados de outra)
 - Canonical: `https://www.aragaodev.com`
 - OG/Twitter: mesmo título/descrição + imagem 1200×630.
 

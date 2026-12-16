@@ -187,6 +187,21 @@ export async function generateMetadata(): Promise<Metadata> {
     title: content[locale].title,
     description: content[locale].description,
     alternates: { canonical: "/privacidade" },
+    openGraph: {
+      type: "website",
+      locale: locale === "en" ? "en_US" : "pt_BR",
+      url: `${SITE_URL}/privacidade`,
+      siteName: SITE_NAME,
+      title: `${content[locale].title} | ${SITE_NAME}`,
+      description: content[locale].description,
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "AragãoDev — sites, sistemas e tecnologia" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${content[locale].title} | ${SITE_NAME}`,
+      description: content[locale].description,
+      images: ["/opengraph-image.png"],
+    },
   };
 }
 
