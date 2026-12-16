@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { htmlLang, parseLocale, parseTheme } from "@/lib/i18n";
 import { PREFERENCE_SCRIPT } from "@/lib/preferences-script";
 import { SeasonalLayer, season, siteIcons } from "@/seasonal";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { JsonLd } from "./json-ld";
 import "./globals.css";
 
@@ -24,45 +25,41 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   icons: siteIcons,
   title: {
-    default: "Aragão Dev | Software House Premium",
-    template: "%s | Aragão Dev",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Software house premium especializada em desenvolvimento web, apps mobile e design UI/UX. Transformamos ideias em produtos digitais de alto impacto.",
-  keywords: [
-    "desenvolvimento web",
-    "software house",
-    "Next.js",
-    "React",
-    "UI/UX",
-    "apps mobile",
-    "SaaS",
-    "e-commerce",
-    "Aragão Dev",
-  ],
-  authors: [{ name: "Aragão Dev" }],
-  creator: "Aragão Dev",
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://aragaodev.com",
-    siteName: "Aragão Dev",
-    title: "Aragão Dev | Software House Premium",
-    description:
-      "Design de classe mundial, engenharia de excelência e resultados mensuráveis. Transformamos sua visão em experiências digitais premium.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aragão Dev | Software House Premium",
-    description:
-      "Design de classe mundial, engenharia de excelência e resultados mensuráveis.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
+  // Código de verificação do Google Search Console (opcional; prefira a verificação por DNS).
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {

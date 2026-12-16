@@ -27,7 +27,7 @@ export function BrandLogo({ className, size = "md" }: BrandLogoProps) {
       >
         <Image
           src={seasonLogo.src}
-          alt="Aragão Dev."
+          alt="AragãoDev"
           width={seasonLogo.width}
           height={seasonLogo.height}
           className="brand-logo absolute bottom-0 left-0 h-[125%] w-auto max-w-none"
@@ -41,7 +41,7 @@ export function BrandLogo({ className, size = "md" }: BrandLogoProps) {
     <div className={cn("inline-flex items-center", className)}>
       <Image
         src="/brand/aragaodev-logo.png"
-        alt="Aragão Dev."
+        alt="AragãoDev"
         width={508}
         height={120}
         className={cn("w-auto object-contain brand-logo", sizeStyles[size])}

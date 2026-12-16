@@ -1,0 +1,51 @@
+# AragãoDev — informações públicas detalhadas
+
+Site oficial: https://www.aragaodev.com/
+Última atualização deste arquivo: 2026-12-16
+
+## Sobre a empresa
+
+AragãoDev é uma empresa de desenvolvimento de software e soluções digitais com sede comercial em Feira de Santana, Bahia, Brasil. Desenvolve sites, sistemas, aplicativos, plataformas SaaS e automações empresariais sob medida, com foco em performance, gestão e resultado para o negócio do cliente. O atendimento é feito de forma remota para empresas de todo o Brasil.
+
+Nome da marca: AragãoDev (também escrito "Aragão Dev").
+
+## Serviços
+
+1. Desenvolvimento de sites e landing pages: sites profissionais, rápidos e responsivos, com SEO técnico e integração com WhatsApp.
+2. Sistemas personalizados: sistemas de gestão e ferramentas sob medida, incluindo gestão comercial, estoque, vendas e financeiro.
+3. Aplicativos: aplicativos web e mobile (nativos e híbridos).
+4. Plataformas SaaS: plataformas completas, do MVP à escala, com multiusuário e painéis administrativos.
+5. Automações empresariais: automação de processos e integrações entre sistemas.
+6. Design de interfaces (UI/UX): interfaces e design systems.
+7. Lojas virtuais (e-commerce): lojas orientadas à conversão, com checkout e integrações de pagamento.
+8. Consultoria técnica: auditoria de código, otimização de performance, arquitetura de sistemas e estratégia digital.
+
+## Produto próprio: ARGO PDV
+
+Site: https://argopdv.com.br
+Sistema completo de gestão comercial, com PDV, controle de estoque, vendas, financeiro e relatórios em um único ambiente. O painel apresentado no portfólio inclui visão geral, vendas, produtos, estoque, clientes, pedidos, financeiro, relatórios e configurações.
+
+## Portfólio
+
+- #PartiuPizza (Delivery) — https://partiu-pizza.vercel.app/ — Plataforma de delivery de pizzas com cardápio digital, produtos em destaque, carrinho e pedidos, otimizada para mobile.
+- Pizzaria Carioca (Cardápio digital) — https://pizzariacarioca.vercel.app/ — Cardápio digital premium para pizzaria tradicional, com destaques, formas de pagamento, endereço integrado e experiência completa de pedido.
+- Pierre Onassis (Landing page) — https://www.pierreonassis.com/ — Landing page de contato para produtor musical, com portfólio de produções, serviços e integração com WhatsApp.
+- Bruno Toquinho (Landing page) — https://brunotoquinho.vercel.app/ — Landing page de contato para compositor e produtor musical, com portfólio de artistas, estilos musicais e integração com WhatsApp.
+- Mana Pizzaria (Sistema administrativo) — https://manapizzaria.vercel.app/ — Painel interno para gestão de pedidos, produtos, estoque, financeiro e relatórios.
+- Sistema para Concessionárias (Sistema automotivo) — Solução para concessionárias, com gerenciamento de veículos, controle de estoque, gestão de interessados e acompanhamento de negociações comerciais.
+- ARGO PDV (Sistema de gestão) — https://argopdv.com.br — produto próprio descrito acima.
+
+## Estrutura do site
+
+O site é uma página única (https://www.aragaodev.com/) com as seções: apresentação, portfólio (#projetos), serviços (#servicos) e contato (#contato). Existe uma área administrativa privada, que não é pública e não deve ser indexada.
+
+## Contato público
+
+- E-mail: contato@aragaodev.com
+- WhatsApp: (71) 98157-9082 — https://wa.me/5571981579082
+- Instagram: https://www.instagram.com/aragao_Dev/
+- Cidade: Feira de Santana, Bahia, Brasil
+
+## Observações
+
+Este arquivo contém apenas informações públicas. Não há endereço de rua divulgado. Não são divulgados números de clientes, avaliações ou resultados não verificados.

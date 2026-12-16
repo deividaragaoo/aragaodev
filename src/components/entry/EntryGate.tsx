@@ -104,14 +104,14 @@ export function EntryGate({ onEnter, badge, decor, bubbleAdornment }: EntryGateP
           </div>
         </motion.div>
 
-        <motion.h2
+        <motion.p
           id="entry-title"
           {...rise(0.2)}
           className="mt-4 text-center text-[clamp(2.1rem,5.4vw,4.3rem)] leading-[1.05] tracking-[-0.035em] sm:mt-5"
         >
           <span className="eg-title-light font-light">{t.title[0]}</span>{" "}
           <span className="eg-title-orange font-extrabold">{t.title[1]}</span>
-        </motion.h2>
+        </motion.p>
         <motion.p
           {...rise(0.32)}
           className="mt-2 max-w-2xl text-center text-[13.5px] font-light leading-relaxed text-white/70 sm:text-[17px]"
@@ -134,10 +134,10 @@ export function EntryGate({ onEnter, badge, decor, bubbleAdornment }: EntryGateP
                 <span className="eg-icon-tile flex h-12 w-12 items-center justify-center rounded-2xl sm:h-14 sm:w-14">
                   <Layers className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.7} />
                 </span>
-                <h3 className="mt-5 leading-[1.02] tracking-[-0.02em]">
+                <p className="mt-5 leading-[1.02] tracking-[-0.02em]">
                   <span className="block text-[clamp(1.05rem,1.7vw,1.5rem)] font-bold text-white">{t.portfolio.title[0]}</span>
                   <span className="eg-orange-text block text-[clamp(2.3rem,3.9vw,3.5rem)] font-extrabold">{t.portfolio.title[1]}</span>
-                </h3>
+                </p>
                 <p className="mt-3 max-w-[16rem] text-[14px] font-light leading-relaxed text-white/75 sm:text-[15.5px]">
                   {t.portfolio.text}
                 </p>
@@ -168,10 +168,10 @@ export function EntryGate({ onEnter, badge, decor, bubbleAdornment }: EntryGateP
                 <span className="eg-icon-tile flex h-12 w-12 items-center justify-center rounded-2xl sm:h-14 sm:w-14">
                   <MessagesSquare className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.7} />
                 </span>
-                <h3 className="mt-5 leading-[1.05] tracking-[-0.02em]">
+                <p className="mt-5 leading-[1.05] tracking-[-0.02em]">
                   <span className="block text-[clamp(1.05rem,1.7vw,1.5rem)] font-bold text-white">{t.contact.title[0]}</span>
                   <span className="eg-orange-text block text-[clamp(1.45rem,2.5vw,2.15rem)] font-extrabold">{t.contact.title[1]}</span>
-                </h3>
+                </p>
                 <p className="mt-3 max-w-[17rem] text-[14px] font-light leading-relaxed text-white/75 sm:text-[15.5px]">
                   {t.contact.text}
                 </p>

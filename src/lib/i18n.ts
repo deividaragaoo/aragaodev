@@ -232,7 +232,8 @@ export const dictionary = {
     services: {
       label: "Serviços",
       title: "O que fazemos",
-      description: "Soluções digitais completas, do design ao deploy.",
+      description:
+        "Desenvolvimento de sites, sistemas, aplicativos e automações empresariais sob medida, do design ao deploy.",
       items: [
         {
           title: "Desenvolvimento Web",
@@ -280,7 +281,7 @@ export const dictionary = {
       services: "Serviços",
       contact: "Contato",
       email: "E-mail",
-      nationwide: "Atendimento em todo o Brasil",
+      nationwide: "Feira de Santana, Bahia — atendimento em todo o Brasil",
       serviceItems: [
         "Desenvolvimento Web",
         "Apps Mobile",
@@ -400,7 +401,8 @@ export const dictionary = {
     services: {
       label: "Services",
       title: "What we do",
-      description: "End-to-end digital solutions, from design to deploy.",
+      description:
+        "Custom websites, systems, apps and business automation, from design to deploy.",
       items: [
         {
           title: "Web Development",
@@ -448,7 +450,7 @@ export const dictionary = {
       services: "Services",
       contact: "Contact",
       email: "Email",
-      nationwide: "Serving companies across Brazil",
+      nationwide: "Feira de Santana, Bahia — serving companies across Brazil",
       serviceItems: [
         "Web Development",
         "Mobile Apps",

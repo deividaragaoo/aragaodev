@@ -1,0 +1,47 @@
+# AragãoDev
+
+> AragãoDev é uma empresa de desenvolvimento de software e soluções digitais sediada em Feira de Santana, Bahia, Brasil. Cria sites profissionais, sistemas personalizados, aplicativos, plataformas SaaS e automações empresariais para negócios locais e de todo o Brasil.
+
+- Site oficial: https://www.aragaodev.com/
+- Localização comercial: Feira de Santana, Bahia, Brasil (atendimento remoto para todo o Brasil)
+- Idioma: português do Brasil (o site também oferece versão em inglês na mesma URL)
+
+## Serviços
+
+- Desenvolvimento de sites e landing pages profissionais
+- Sistemas personalizados e sistemas de gestão comercial
+- Aplicativos web e mobile
+- Plataformas SaaS
+- Automações empresariais e integrações
+- Design de interfaces (UI/UX), lojas virtuais (e-commerce) e consultoria técnica
+
+## Produto próprio
+
+- [ARGO PDV](https://argopdv.com.br): sistema completo de gestão comercial, com PDV, controle de estoque, vendas, financeiro e relatórios em um único ambiente.
+
+## Portfólio (projetos publicados no site)
+
+- #PartiuPizza: delivery de pizzas com cardápio digital, carrinho e pedidos otimizados para mobile — https://partiu-pizza.vercel.app/
+- Pizzaria Carioca: cardápio digital premium para pizzaria — https://pizzariacarioca.vercel.app/
+- Pierre Onassis: landing page para produtor musical — https://www.pierreonassis.com/
+- Bruno Toquinho: landing page para compositor e produtor musical — https://brunotoquinho.vercel.app/
+- Mana Pizzaria: painel administrativo para pedidos, produtos, estoque e financeiro — https://manapizzaria.vercel.app/
+- Sistema para Concessionárias: gestão de veículos, estoque, interessados e negociações
+- ARGO PDV: sistema de gestão comercial (produto próprio)
+
+## Páginas principais
+
+- [Início](https://www.aragaodev.com/): apresentação da empresa
+- [Portfólio](https://www.aragaodev.com/#projetos): projetos desenvolvidos
+- [Serviços](https://www.aragaodev.com/#servicos): soluções oferecidas
+- [Contato](https://www.aragaodev.com/#contato): solicitação de orçamento
+
+## Contato público
+
+- E-mail: contato@aragaodev.com
+- WhatsApp: (71) 98157-9082 — https://wa.me/5571981579082
+- Instagram: https://www.instagram.com/aragao_Dev/
+
+## Mais detalhes
+
+- [Versão completa](https://www.aragaodev.com/llms-full.txt)

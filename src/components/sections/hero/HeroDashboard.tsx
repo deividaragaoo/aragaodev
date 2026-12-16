@@ -224,7 +224,7 @@ export function HeroDashboard() {
               <div className="flex items-center justify-between border-b border-white/[0.06] px-3 py-2.5 sm:px-4 sm:py-3">
                 <Image
                   src="/brand/aragaodev-logo.png"
-                  alt="Aragão Dev."
+                  alt="AragãoDev"
                   width={508}
                   height={120}
                   className="h-5 w-auto object-contain sm:h-6"

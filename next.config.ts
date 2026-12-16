@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     qualities: [100, 75],
     remotePatterns: [
       {
