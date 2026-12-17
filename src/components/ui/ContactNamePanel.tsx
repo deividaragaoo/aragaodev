@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, MessageCircle, X } from "lucide-react";
 import { buildQuoteWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";

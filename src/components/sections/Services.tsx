@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { services } from "@/lib/data";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { usePreferences } from "@/components/providers/SitePreferences";

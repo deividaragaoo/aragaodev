@@ -351,3 +351,15 @@ html[data-theme="light"] .glass {
 .hero-particle {
   animation: hero-particle 3s ease-in-out infinite;
 }
+
+/* Desempenho: enquanto a tela de entrada (opaca) cobre o site, o conteúdo por baixo fica inerte.
+   Pausamos suas animações decorativas contínuas, que não seriam visíveis;
+   tudo volta ao normal ao entrar no site. */
+[inert] .hero-float-a,
+[inert] .hero-float-b,
+[inert] .hero-float-c,
+[inert] .hero-particle,
+[inert] .bn-ornament,
+[inert] .bn-badge {
+  animation-play-state: paused;
+}

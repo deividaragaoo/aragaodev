@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -8,13 +9,18 @@ import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { ContactNamePanel } from "@/components/ui/ContactNamePanel";
 import { EntryGate } from "@/components/entry/EntryGate";
 import { BlackNatalBanner, BlackNatalServices, BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
 import { BubbleHat, CHRISTMAS_ACTIVE, GateDecor, SealHat } from "@/seasonal";
-import { VirtualAgent } from "@/components/ui/VirtualAgent";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SitePreferencesProvider } from "@/components/providers/SitePreferences";
 import type { Locale, Theme } from "@/lib/i18n";
+
+// Carregados fora do caminho crítico: o conteúdo principal não depende deles.
+const VirtualAgent = dynamic(() => import("@/components/ui/VirtualAgent").then((m) => m.VirtualAgent), { ssr: false });
+const ContactNamePanel = dynamic(() => import("@/components/ui/ContactNamePanel").then((m) => m.ContactNamePanel), {
+  ssr: false,
+});
 
 export function HomeContent({
   initialLocale,
@@ -27,6 +33,9 @@ export function HomeContent({
 }) {
   const [gateOpen, setGateOpen] = useState(showEntryGate);
   const [contactPanelOpen, setContactPanelOpen] = useState(false);
+  // O painel de contato só é baixado na primeira vez que é aberto.
+  const [contactMounted, setContactMounted] = useState(false);
+  if (contactPanelOpen && !contactMounted) setContactMounted(true);
 
   const enterSite = (targetId?: string) => {
     setGateOpen(false);
@@ -41,6 +50,7 @@ export function HomeContent({
       initialLocale={initialLocale}
       initialTheme={initialTheme}
     >
+      <MotionProvider>
       {gateOpen && <EntryGate
           onEnter={() => enterSite()}
           badge={
@@ -66,12 +76,15 @@ export function HomeContent({
         <FinalCTA onRequestContact={() => setContactPanelOpen(true)} />
       </main>
       <Footer onRequestContact={() => setContactPanelOpen(true)} />
-      <ContactNamePanel
-        open={contactPanelOpen}
-        onClose={() => setContactPanelOpen(false)}
-      />
+      {contactMounted && (
+        <ContactNamePanel
+          open={contactPanelOpen}
+          onClose={() => setContactPanelOpen(false)}
+        />
+      )}
       <VirtualAgent hidden={contactPanelOpen} />
       </div>
+      </MotionProvider>
     </SitePreferencesProvider>
   );
 }

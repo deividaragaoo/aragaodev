@@ -18,6 +18,8 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false, // só em rótulos pequenos; não compete com as fontes críticas da primeira tela
 });
 
 const manrope = Manrope({

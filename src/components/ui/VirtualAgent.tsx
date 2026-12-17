@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { MessageCircle, Sparkles, X } from "lucide-react";
 import { contact } from "@/lib/data";
 import { cn } from "@/lib/utils";

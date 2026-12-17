@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { contact } from "@/lib/data";
 import { usePreferences } from "@/components/providers/SitePreferences";

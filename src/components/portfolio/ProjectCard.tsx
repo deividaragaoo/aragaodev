@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/lib/data";
 import { ProjectCover } from "./ProjectCover";
 import "./portfolio.css";
