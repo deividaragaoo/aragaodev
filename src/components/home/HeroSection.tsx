@@ -60,13 +60,13 @@ export function HeroSection({ onRequestContact, ready }: { onRequestContact: () 
         <Particles className="h-full w-full" />
       </m.div>
 
-      <div className="mx-auto grid min-h-[100svh] max-w-[84rem] items-center gap-x-4 px-4 pb-0 pt-28 sm:px-8 md:pt-32 lg:grid-cols-12 lg:pb-16 lg:pt-28">
-        {/* Texto */}
-        <div className="relative z-10 lg:col-span-7">
-          <m.div {...fade(0.9)}>
-            <HomeLogo priority className="h-9 sm:h-14" />
+      <div className="mx-auto grid min-h-[100svh] max-w-[90rem] grid-cols-1 gap-x-6 px-4 pb-0 pt-24 sm:px-8 md:pt-28 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:pb-10 lg:pt-24">
+        {/* Cabeçalho: logo, selo e título de grande impacto */}
+        <div className="relative z-10 lg:col-span-12 lg:text-center">
+          <m.div {...fade(0.9)} className="lg:flex lg:justify-center">
+            <HomeLogo priority className="h-9 sm:h-12" />
           </m.div>
-          <m.p {...fade(1.05)} className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-white/70 px-3.5 py-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-[var(--ds-text-soft)] backdrop-blur sm:mt-6 sm:gap-2.5 sm:px-4 sm:text-[0.6875rem] sm:tracking-[0.16em]">
+          <m.p {...fade(1.05)} className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-white/70 px-3.5 py-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-[var(--ds-text-soft)] backdrop-blur sm:gap-2.5 sm:px-4 sm:text-[0.6875rem] sm:tracking-[0.16em]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-ds-orange-500)] shadow-[0_0_0_4px_rgba(255,106,0,0.2)]" />
             {c.badge}
           </m.p>
@@ -77,33 +77,38 @@ export function HeroSection({ onRequestContact, ready }: { onRequestContact: () 
             active={ready}
             delay={1.15}
             step={0.07}
-            className="mt-6 font-[family-name:var(--font-display)] text-[clamp(2rem,8.3vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-[var(--ds-text)] md:text-[clamp(2.8rem,5vw,4.2rem)] lg:text-[clamp(3rem,4.3vw,4.5rem)]"
+            className="mx-auto mt-5 max-w-[66rem] text-balance font-[family-name:var(--font-display)] text-[clamp(2rem,8.3vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-[var(--ds-text)] md:text-[clamp(2.6rem,6.2vw,4.4rem)] lg:text-[clamp(2.8rem,4.2vw,4.6rem)] lg:leading-[0.98] lg:[&>span:nth-child(-n+3)]:inline"
           />
-          <m.p {...fade(2.0)} className="ds-lead mt-5 max-w-[34rem] sm:mt-6">{c.lead}</m.p>
-          {/* 8 · Botões por último */}
-          <m.div {...fade(2.3)} className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+        </div>
+
+        {/* Chamada + botões */}
+        <div className="relative z-10 mt-5 lg:order-3 lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-6">
+          <m.p {...fade(2.0)} className="ds-lead max-w-[30rem] lg:max-w-[23rem]">{c.lead}</m.p>
+          <m.div {...fade(2.3)} className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button size="lg" onClick={onRequestContact}>
               {c.start}
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Button>
             <Button size="lg" variant="outline" href="#projetos">{c.work}</Button>
           </m.div>
-          <m.ul {...fade(2.5)} className="mt-9 hidden flex-wrap gap-x-6 gap-y-2.5 sm:flex">
-            {c.benefits.map((b) => (
-              <li key={b} className="inline-flex items-center gap-2 text-[0.8125rem] font-medium text-[var(--ds-text-soft)]">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--color-ds-orange-100)] text-[var(--color-ds-orange-700)]">
-                  <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
-                </span>
-                {b}
-              </li>
-            ))}
-          </m.ul>
         </div>
 
+        {/* Diferenciais */}
+        <m.ul {...fade(2.5)} className="relative z-10 hidden lg:order-4 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:flex lg:flex-col lg:items-end lg:gap-2.5 lg:self-end lg:pb-8">
+          {c.benefits.map((b) => (
+            <li key={b} className="inline-flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ds-text-soft)]">
+              {b}
+              <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--color-ds-orange-100)] text-[var(--color-ds-orange-700)]">
+                <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+              </span>
+            </li>
+          ))}
+        </m.ul>
+
         {/* Palco 3D */}
-        <div className="relative z-0 mt-8 flex justify-center lg:col-span-5 lg:mt-0 lg:justify-end">
-          <div className="h3d w-[min(94%,25rem)] md:w-[min(74%,30rem)] lg:w-[min(100%,31rem)]" data-ready={ready}>
-            <div className="relative aspect-[1/1.04] md:aspect-[4/5]">
+        <div className="relative z-0 mt-4 flex justify-center lg:order-2 lg:col-span-12 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:items-end">
+          <div className="h3d w-[min(94%,25rem)] md:w-[min(74%,30rem)] max-lg:md:w-[min(90%,34rem)] lg:w-[min(100%,min(36rem,calc((100svh-23rem)*0.9)))]" data-ready={ready}>
+            <div className="relative aspect-[1/1.04] md:aspect-[4/5] lg:aspect-[1/1.02]">
               <m.div className="h3d-world" style={{ rotateX: rotX, rotateY: rotY }}>
                 <span className="h3d-floor h3d-in" style={d(0)} aria-hidden="true" />
                 <span className="h3d-core-glow h3d-in" style={d(0.2)} aria-hidden="true" />
@@ -137,21 +142,21 @@ export function HeroSection({ onRequestContact, ready }: { onRequestContact: () 
                 </m.div>
 
                 {/* 3 · HUD */}
-                <div className="h3d-panel hidden md:block" style={{ left: "-7%", top: "7%", width: "10.4rem" }}>
+                <div className="h3d-panel hidden lg:block" style={{ left: "-7%", top: "7%", width: "10.4rem" }}>
                   <div className="h3d-in" style={d(1.0)}>
                     <div className="h3d-float">
                       <HoloPanel label="Development system" status="Active" tone="light"><EqBars /></HoloPanel>
                     </div>
                   </div>
                 </div>
-                <div className="h3d-panel hidden md:block" style={{ right: "-9%", top: "29%", width: "10.8rem" }}>
+                <div className="h3d-panel hidden lg:block" style={{ right: "-9%", top: "29%", width: "10.8rem" }}>
                   <div className="h3d-in" style={d(1.15)}>
                     <div className="h3d-float" style={{ animationDelay: "-2.4s" }}>
                       <HoloPanel label="Automation engine" status="Online" tone="light"><NodeGraph /></HoloPanel>
                     </div>
                   </div>
                 </div>
-                <div className="h3d-panel hidden md:block" style={{ left: "-4%", bottom: "13%", width: "10.6rem" }}>
+                <div className="h3d-panel hidden lg:block" style={{ right: "-22%", bottom: "6%", width: "10.6rem" }}>
                   <div className="h3d-in" style={d(1.3)}>
                     <div className="h3d-float" style={{ animationDelay: "-4.4s" }}>
                       <HoloPanel label="Performance" status="Optimized" tone="light">
