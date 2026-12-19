@@ -1,5 +1,6 @@
 "use client";
 
+import { CharacterShot } from "@/components/scene/CharacterShot";
 import { useRef } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { Character, Container, Eyebrow, Orbit } from "@/components/ds";
@@ -40,6 +41,9 @@ export function AboutSection() {
                 imgClassName="drop-shadow-[0_24px_32px_rgba(22,23,26,0.3)]"
               />
             </m.div>
+            <div aria-hidden="true" className="absolute bottom-[7%] right-[5%] z-10 aspect-square w-[30%] overflow-hidden rounded-full border-[3px] border-white bg-[#ffe9d6] shadow-[0_18px_40px_-12px_rgba(14,14,16,0.5),0_0_0_6px_rgba(255,106,0,0.25)]">
+              <CharacterShot shot="face" decorative sizes="160px" className="!h-full !w-full scale-110 object-cover object-top" />
+            </div>
             <span className="absolute left-4 top-4 rounded-full bg-white/80 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-[var(--ds-text-soft)] backdrop-blur">
               AragãoDev
             </span>

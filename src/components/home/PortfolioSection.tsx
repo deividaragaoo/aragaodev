@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Badge, Container, Eyebrow } from "@/components/ds";
 import { usePreferences } from "@/components/providers/SitePreferences";
 import { projects } from "@/lib/data";
@@ -8,22 +9,6 @@ import { getProjectCopy } from "@/lib/i18n";
 import { ease } from "@/lib/motion";
 import { RevealText } from "./motion-bits";
 import { homeCopy } from "./copy";
-
-function tilt(e: React.PointerEvent<HTMLElement>) {
-  if (e.pointerType !== "mouse") return;
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  el.style.setProperty("--ry", `${x * 10}deg`);
-  el.style.setProperty("--rx", `${-y * 8}deg`);
-  el.style.setProperty("--lx", `${(x + 0.5) * 100}%`);
-  el.style.setProperty("--ly", `${(y + 0.5) * 100}%`);
-}
-function untilt(e: React.PointerEvent<HTMLElement>) {
-  e.currentTarget.style.setProperty("--ry", "0deg");
-  e.currentTarget.style.setProperty("--rx", "0deg");
-}
 
 const FEATURED_ID = "argo-pdv"; // tem seção própria
 const PATTERNS = ["grid", "dots", "lines", "rings", "grid", "dots"] as const;
@@ -37,17 +22,55 @@ const MONOGRAMS: Record<string, string> = {
 };
 
 /**
- * Portfólio estático (sem links). Cada projeto tem uma capa de marca padronizada (monograma, nome e a cor
- * da própria marca), sem capturas de tela. Todas com a mesma proporção, moldura e hierarquia.
+ * Vitrine de projetos: um aparelho em perspectiva no centro e a lista de projetos ao lado.
+ * A "tela" exibe a capa de marca padronizada (sem capturas de tela e sem funcionalidades inventadas).
+ * Mobile: o projeto selecionado abre inline, logo abaixo do item tocado.
  */
+function Cover({ p, i }: { p: (typeof projects)[number]; i: number }) {
+  return (
+    <div className="pf3-stage !rounded-[0.5rem]" data-p={PATTERNS[i % PATTERNS.length]} style={{ ["--pf-accent" as string]: p.accent }}>
+      <span className="pf3-glow" aria-hidden="true" />
+      <span className="pf3-pattern" aria-hidden="true" />
+      <span className="pf3-arc" aria-hidden="true" />
+      <span className="pf3-ghost" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+      <span className="pf3-mono" aria-hidden="true">{MONOGRAMS[p.id] ?? p.title.slice(0, 2).toUpperCase()}</span>
+      <h3 className="pf3-name">{p.title}</h3>
+    </div>
+  );
+}
+
+function Device({ p, i }: { p: (typeof projects)[number]; i: number }) {
+  return (
+    <div className="pf-device">
+      <div className="pf-lid"><Cover p={p} i={i} /></div>
+      <div className="pf-base" aria-hidden="true" />
+    </div>
+  );
+}
+
 export function PortfolioSection() {
   const { locale } = usePreferences();
   const c = homeCopy[locale].portfolio;
   const reduce = useReducedMotion();
   const list = projects.filter((p) => p.id !== FEATURED_ID);
+  const [active, setActive] = useState(0);
+  const cur = list[active];
+
+  const Info = ({ p, i }: { p: (typeof projects)[number]; i: number }) => {
+    const category = getProjectCopy(p.id, locale)?.category ?? p.category;
+    return (
+      <div>
+        <p className="ds-label !text-[var(--ds-accent-text)]">{String(i + 1).padStart(2, "0")} · {category}</p>
+        <p className="ds-body mt-3 max-w-md !text-[0.9375rem]">{c.shorts[p.id] ?? p.description}</p>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias">
+          {p.tags.map((t) => (<li key={t}><Badge variant="neutral">{t}</Badge></li>))}
+        </ul>
+      </div>
+    );
+  };
 
   return (
-    <section id="projetos" className="ds-section relative scroll-mt-20" data-tone="soft">
+    <section id="projetos" className="ds-section relative scroll-mt-20 overflow-hidden" data-tone="soft">
       <Container size="xl">
         <div className="max-w-3xl">
           <Eyebrow>{c.eyebrow}</Eyebrow>
@@ -63,53 +86,55 @@ export function PortfolioSection() {
           </m.p>
         </div>
 
-        <ul className="mt-12 grid gap-x-8 gap-y-10 pb-0 sm:grid-cols-2 lg:mt-16 lg:gap-x-10 lg:gap-y-14 lg:pb-20">
-          {list.map((p, i) => {
-            const category = getProjectCopy(p.id, locale)?.category ?? p.category;
-                        return (
-              <li key={p.id} className={i % 2 === 1 ? "sm:translate-y-12 lg:translate-y-24" : ""}>
-                <m.article
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 56, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, margin: "-8%" }}
-                  transition={{ duration: 1, ease: ease.out }}
-                  className="pf2-card pf2-3d"
-                  onPointerMove={tilt}
-                  onPointerLeave={untilt}
-                  style={{ ["--pf-accent" as string]: p.accent }}
-                >
-                  <div className="pf3-stage" data-p={PATTERNS[i % PATTERNS.length]}>
-                    <span className="pf3-glow" aria-hidden="true" />
-                    <span className="pf3-pattern" aria-hidden="true" />
-                    <span className="pf3-arc" aria-hidden="true" />
-                    <span className="pf3-ghost" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="pf3-mono" aria-hidden="true">
-                      {MONOGRAMS[p.id] ?? p.title.slice(0, 2).toUpperCase()}
-                    </span>
-                    <h3 className="pf3-name">{p.title}</h3>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 px-4 pb-4 pt-5 sm:px-5">
-                    <div>
-                      <p className="ds-label !text-[var(--ds-accent-text)]">
-                        {String(i + 1).padStart(2, "0")} · {category}
-                      </p>
-                      <p className="ds-body mt-3 max-w-md !text-[0.9375rem]">{c.shorts[p.id] ?? p.description}</p>
+        <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Palco: aparelho em perspectiva (desktop) */}
+          <div className="relative hidden lg:order-2 lg:col-span-7 lg:block" style={{ perspective: 1600 }}>
+            <span aria-hidden="true" className="pf-floor" />
+            <AnimatePresence mode="wait">
+              <m.div
+                key={cur.id}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, rotateY: 22, x: 60, scale: 0.94 }}
+                animate={{ opacity: 1, rotateY: -9, x: 0, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, rotateY: -30, x: -60 }}
+                transition={{ duration: 0.55, ease: ease.out }}
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                <Device p={cur} i={active} />
+              </m.div>
+            </AnimatePresence>
+          </div>
+
+          <ul role="tablist" aria-label={c.eyebrow} className="lg:order-1 lg:col-span-5">
+            {list.map((p, i) => {
+              const on = i === active;
+              return (
+                <li key={p.id} className="border-b border-[var(--ds-border-strong)] first:border-t">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    onClick={() => setActive(i)}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+                    onFocus={() => setActive(i)}
+                    className="pf-row group flex w-full items-center gap-4 py-4 text-left lg:py-5"
+                    data-on={on}
+                    style={{ ["--pf-accent" as string]: p.accent }}
+                  >
+                    <span className="font-mono text-xs text-[var(--ds-text-muted)] group-data-[on=true]:text-[var(--ds-accent-text)]">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-[family-name:var(--font-display)] text-[clamp(1.25rem,2.4vw,1.9rem)] font-bold leading-tight tracking-[-0.03em] text-[var(--ds-text-muted)] transition-colors group-data-[on=true]:text-[var(--ds-text)]">{p.title}</span>
+                    <span aria-hidden="true" className="ml-auto h-2.5 w-2.5 shrink-0 rounded-full transition-transform group-data-[on=true]:scale-150" style={{ background: p.accent }} />
+                  </button>
+                  {on && (
+                    <div className="pb-6">
+                      <div className="lg:hidden"><Device p={p} i={i} /></div>
+                      <div className="mt-5"><Info p={p} i={i} /></div>
                     </div>
-                  </div>
-                  <ul className="flex flex-wrap gap-2 px-4 pb-4 sm:px-5" aria-label="Tecnologias">
-                    {p.tags.map((t) => (
-                      <li key={t}>
-                        <Badge variant="neutral">{t}</Badge>
-                      </li>
-                    ))}
-                  </ul>
-                </m.article>
-              </li>
-            );
-          })}
-        </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </Container>
     </section>
   );

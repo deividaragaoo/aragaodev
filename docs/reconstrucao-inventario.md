@@ -5,4 +5,4 @@
 **Funcionalidades:** tela de seleção (EntryGate), painel de contato → WhatsApp, assistente virtual, banner de consentimento/GA4, idioma PT/EN, tema sazonal (Natal), link ARGO PDV.
 **Assets:** logomarca oficial, personagem (full/bust/torso/face/shoes), logo ARGO, `screen.webp` real do ARGO; **não existem** modelo 3D, nem capturas reais dos demais projetos.
 **Ciclos 3–4 já entregues nesta branch:** Hero recomposto (título centralizado em escala grande, personagem de corpo inteiro no centro, painéis em profundidade, CTA no primeiro viewport); Serviços reconstruídos como seletor de módulos com palco 3D (hover, foco, toque; no mobile o conteúdo abre inline).
-**Pendente:** Sobre (editorial), Portfólio (vitrine em tela ampla), ARGO (reorganização), Diferenciais, Contato, validação completa e gravações.
+**Também entregue:** Portfólio como vitrine (aparelho em perspectiva + seletor, inline no mobile) e Sobre com close do rosto. **Pendente:** refinamento do ARGO/Contato, auditoria Lighthouse final e gravações.
