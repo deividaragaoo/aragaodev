@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 import { usePreferences } from "@/components/providers/SitePreferences";
 import { cn } from "@/lib/utils";
 
-export function SiteControls({ compact = false }: { compact?: boolean }) {
+export function SiteControls({ compact = false, showTheme = true }: { compact?: boolean; showTheme?: boolean }) {
   const { locale, theme, setLocale, setTheme, t } = usePreferences();
 
   return (
@@ -44,6 +44,7 @@ export function SiteControls({ compact = false }: { compact?: boolean }) {
         </button>
       </div>
 
+      {showTheme && (
       <button
         type="button"
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -57,6 +58,7 @@ export function SiteControls({ compact = false }: { compact?: boolean }) {
           <Moon className="h-3.5 w-3.5" strokeWidth={1.75} />
         )}
       </button>
+      )}
     </div>
   );
 }

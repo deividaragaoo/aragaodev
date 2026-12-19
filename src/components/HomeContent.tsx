@@ -2,13 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { LoadingScreen } from "@/components/layout/LoadingScreen";
-import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
-import { Services } from "@/components/sections/Services";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { SiteHeader } from "@/components/home/SiteHeader";
+import { HeroSection } from "@/components/home/HeroSection";
+import { AboutSection } from "@/components/home/AboutSection";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { PortfolioSection } from "@/components/home/PortfolioSection";
+import { ArgoSection } from "@/components/home/ArgoSection";
+import { DifferentialsSection } from "@/components/home/DifferentialsSection";
+import { ClosingSection } from "@/components/home/ClosingSection";
+import "@/components/home/home.css";
 import { EntryGate } from "@/components/entry/EntryGate";
 import { BlackNatalBanner, BlackNatalServices, BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
 import { BubbleHat, CHRISTMAS_ACTIVE, GateDecor, SealHat } from "@/seasonal";
@@ -62,18 +65,18 @@ export function HomeContent({
           decor={CHRISTMAS_ACTIVE ? <GateDecor /> : null}
           bubbleAdornment={CHRISTMAS_ACTIVE ? <BubbleHat /> : null}
         />}
-      <div inert={gateOpen} aria-hidden={gateOpen || undefined}>
-      <LoadingScreen />
-      <Navbar onRequestContact={() => setContactPanelOpen(true)} />
+      <div inert={gateOpen} aria-hidden={gateOpen || undefined} className="ds ds-home">
+      <SiteHeader onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
       <main className="pb-fab-safe">
-        <Hero
-          onRequestContact={() => setContactPanelOpen(true)}
-        />
+        <HeroSection onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
         <BlackNatalBanner />
         <BlackNatalServices />
-        <Projects />
-        <Services />
-        <FinalCTA onRequestContact={() => setContactPanelOpen(true)} />
+        <AboutSection />
+        <ServicesSection />
+        <PortfolioSection />
+        <ArgoSection />
+        <DifferentialsSection />
+        <ClosingSection onRequestContact={() => setContactPanelOpen(true)} />
       </main>
       <Footer onRequestContact={() => setContactPanelOpen(true)} />
       {contactMounted && (

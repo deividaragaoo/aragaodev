@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { contact } from "@/lib/data";
-import { BrandLogo } from "@/components/ui/BrandLogo";
+import { HomeLogo } from "@/components/home/HomeLogo";
+import { homeCopy } from "@/components/home/copy";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { InstagramLink } from "@/components/ui/InstagramLink";
 import { cn } from "@/lib/utils";
@@ -34,9 +35,12 @@ const linkClassName =
 
 export function Footer({ onRequestContact }: { onRequestContact: () => void }) {
   const { t, locale } = usePreferences();
+  const h = homeCopy[locale];
   const companyLinks = [
-    { label: t.nav.projects, href: "#projetos" },
-    { label: t.nav.services, href: "#servicos" },
+    { label: h.nav.about, href: "#sobre" },
+    { label: h.nav.services, href: "#servicos" },
+    { label: h.nav.portfolio, href: "#projetos" },
+    { label: h.nav.argo, href: "#argo-pdv" },
   ];
 
   return (
@@ -51,15 +55,15 @@ export function Footer({ onRequestContact }: { onRequestContact: () => void }) {
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
             <div className="flex flex-col items-center text-center lg:max-w-sm lg:items-start lg:text-left">
               <Link href="/" className="mb-4 inline-flex sm:mb-5">
-                <BrandLogo size="lg" />
+                <HomeLogo className="h-12 sm:h-14" />
               </Link>
               <p className="max-w-xs text-sm font-light leading-relaxed text-muted sm:max-w-sm">
-                {t.footer.blurb}
+                {h.footer.blurb}
               </p>
             </div>
 
             <div className="w-full md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:gap-16">
-              <FooterSection title={t.footer.links} className="hidden md:block">
+              <FooterSection title={h.footer.links} className="hidden md:block">
                 <ul className="space-y-0.5">
                   {companyLinks.map((link) => (
                     <li key={link.label}>
@@ -71,9 +75,9 @@ export function Footer({ onRequestContact }: { onRequestContact: () => void }) {
                 </ul>
               </FooterSection>
 
-              <FooterSection title={t.footer.services} className="hidden md:block">
+              <FooterSection title={h.footer.services} className="hidden md:block">
                 <ul className="space-y-0.5">
-                  {t.footer.serviceItems.map((label) => (
+                  {h.services.items.map(({ t: label }) => (
                     <li key={label}>
                       <Link href="#servicos" className={linkClassName}>
                         {label}
@@ -83,7 +87,7 @@ export function Footer({ onRequestContact }: { onRequestContact: () => void }) {
                 </ul>
               </FooterSection>
 
-              <FooterSection title={t.footer.contact} className="w-full">
+              <FooterSection title={h.footer.contact} className="w-full">
                 <div className="space-y-3">
                   <a
                     href={`mailto:${contact.email}`}

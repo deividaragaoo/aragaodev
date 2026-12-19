@@ -21,7 +21,7 @@ export function BlackNatalServices() {
     <section id={CAMPAIGN_SERVICES_ID} className="relative scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 max-w-xl sm:mb-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ff5b1f]">✦ {t.sectionLabel}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#b83d06]">✦ {t.sectionLabel}</p>
           <h3 className="mt-3 text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.035em]">
             {t.sectionTitle}
           </h3>
