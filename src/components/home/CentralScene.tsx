@@ -153,8 +153,8 @@ export function CentralScene() {
         </svg>
 
         {/* personagem: close no torso e símbolo A */}
-        <m.div style={{ opacity: charOpacity, scale: charScale, y: charY }} className="absolute bottom-[-3%] left-1/2 z-[6] w-[min(86vw,21rem)] -translate-x-1/2 origin-bottom md:w-[min(34vh,21rem)]">
-          <CharacterShot shot="torso" sizes="(min-width: 768px) 21rem, 70vw" className="drop-shadow-[0_0_60px_rgba(255,106,0,0.35)]" />
+        <m.div style={{ opacity: charOpacity, scale: charScale, y: charY }} className="absolute bottom-[-3%] left-1/2 z-[6] w-[min(100vw,25rem)] -translate-x-1/2 origin-bottom md:w-[min(54vh,31rem)]">
+          <CharacterShot shot="bust" sizes="(min-width: 768px) 32rem, 100vw" className="drop-shadow-[0_0_60px_rgba(255,106,0,0.35)]" />
         </m.div>
 
         {/* painéis — desktop */}

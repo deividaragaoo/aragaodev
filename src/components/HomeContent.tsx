@@ -1,5 +1,6 @@
 "use client";
 
+import { PerfMode } from "@/components/scene/PerfMode";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Footer } from "@/components/layout/Footer";
@@ -55,6 +56,7 @@ export function HomeContent({
       initialTheme={initialTheme}
     >
       <MotionProvider>
+      <PerfMode />
       {gateOpen && <EntryGate
           onEnter={() => enterSite()}
           badge={

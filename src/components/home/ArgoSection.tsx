@@ -170,8 +170,8 @@ export function ArgoSection() {
               <span className="argo-float-tag">{c.floats.chart}</span>
             </m.div>
           </m.div>
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-[-3rem] z-[1] hidden w-[11rem] xl:block">
-            <CharacterShot shot="torso" sizes="176px" decorative className="drop-shadow-[0_0_40px_rgba(255,106,0,0.4)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 right-[-5rem] z-[1] hidden w-[15rem] xl:block">
+            <CharacterShot shot="bust" sizes="240px" decorative className="drop-shadow-[0_0_40px_rgba(255,106,0,0.4)]" />
           </div>
           <p className="mt-8 text-center font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-white/40 sm:mt-14">{c.floats.note}</p>
         </div>

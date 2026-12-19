@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isLiteDevice } from "@/lib/perf";
 
 /**
  * Partículas laranja discretas com linhas de conexão (canvas 2D, código próprio).
@@ -14,7 +15,7 @@ export function Particles({ count = 34, className, color = "255,106,0" }: { coun
     if (!canvas) return;
     const fine = window.matchMedia("(min-width: 900px) and (pointer: fine)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduce) return;
+    if (!fine || reduce || isLiteDevice()) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 

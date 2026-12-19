@@ -463,3 +463,30 @@
     opacity: 1;
   }
 }
+
+/* ---------- Modo leve (celulares, PCs fracos, economia de dados) ---------- */
+html[data-perf="lite"] .h3d-ring,
+html[data-perf="lite"] .h3d-floor,
+html[data-perf="lite"] .h3d-core-glow,
+html[data-perf="lite"] .argo-ring,
+html[data-perf="lite"] .hud-eq i,
+html[data-perf="lite"] .svc-wire b,
+html[data-perf="lite"] .svc-phone b,
+html[data-perf="lite"] .close-rings { animation: none !important; }
+html[data-perf="lite"] .close-rings,
+html[data-perf="lite"] .argo-ring { display: none; }
+html[data-perf="lite"] .h3d-gyro { display: none; }
+html[data-perf="lite"] * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html[data-perf="lite"] img { filter: none !important; }
+html[data-perf="lite"] .argo-float,
+html[data-perf="lite"] .svc-card,
+html[data-perf="lite"] .holo,
+html[data-perf="lite"] .pf2-card { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.5) !important; }
+html[data-perf="lite"] .svc-vis { filter: none !important; }
+html[data-perf="lite"] .pf2-3d, html[data-perf="lite"] #servicos .svc-card { transform: none !important; }
+
+/* Seções abaixo da dobra só são renderizadas ao se aproximar */
+#servicos, #projetos, #argo-pdv, #contato, #diferenciais {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
