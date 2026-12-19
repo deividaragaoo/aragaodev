@@ -8,7 +8,7 @@ Status: **NÃO publicado.** Branch `claude/elegant-euler-6pz6lf`. `main` e produ
 3. Campanha **BLACK DE NATAL** (mantida, mesma posição de antes).
 4. **Sobre** (`AboutSection`): painel com o personagem (busto) e texto editorial cujas palavras acendem conforme a rolagem; 3 pilares.
 5. **Serviços** (`ServicesSection`): os 7 serviços pedidos em grade assimétrica (12 colunas), cards claros e escuros, motivo gráfico próprio por card, brilho que segue o cursor, entrada em direções diferentes.
-6. **Portfólio** (`PortfolioSection`): 6 projetos, mesma moldura de navegador, mesma proporção, tela real de cada projeto e brilho da cor da marca; colunas escalonadas. Continua estático (sem links), como definido antes.
+6. **Portfólio** (`PortfolioSection`): 6 projetos com capa de marca padronizada (monograma, nome grande, cor e padrão gráfico de cada marca, número fantasma), sem capturas de tela; colunas escalonadas. Continua estático (sem links). *Revisado após feedback: as telas dos clientes foram substituídas por capas de marca.*
 7. **ARGO PDV** (`ArgoSection`): seção escura cinematográfica, logomarca oficial da ARGO, notebook com o dashboard real que se "abre" com a rolagem, os 5 módulos já descritos no site (PDV, estoque, vendas, financeiro, relatórios) e botão para argopdv.com.br.
 8. **Diferenciais** (`DifferentialsSection`): 6 itens, todos já presentes no site (UX/UI, performance, suporte, entregas, atendimento nacional, orçamento sem compromisso com resposta em até 24 h).
 9. **Encerramento** (`ClosingSection`): painel laranja com o personagem em outra composição (busto grande, rotação/parallax), "Sua próxima grande ideia pode começar aqui.", botão Iniciar projeto (fluxo existente: nome → WhatsApp) e botão direto para o WhatsApp configurado.

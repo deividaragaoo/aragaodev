@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { m, useReducedMotion } from "framer-motion";
 import { Badge, Container, Eyebrow } from "@/components/ds";
 import { usePreferences } from "@/components/providers/SitePreferences";
@@ -11,10 +10,19 @@ import { RevealText } from "./motion-bits";
 import { homeCopy } from "./copy";
 
 const FEATURED_ID = "argo-pdv"; // tem seção própria
+const PATTERNS = ["grid", "dots", "lines", "rings", "grid", "dots"] as const;
+const MONOGRAMS: Record<string, string> = {
+  "partiu-pizza": "PP",
+  "pizzaria-carioca": "PC",
+  "pierre-onassis": "PO",
+  "bruno-toquinho": "BT",
+  "mana-pizzaria": "MP",
+  "sistema-concessionarias": "SC",
+};
 
 /**
- * Portfólio estático (sem links), com a mesma moldura, proporção e hierarquia em todos os projetos.
- * Cada capa usa a tela real do projeto e o brilho da cor da própria marca.
+ * Portfólio estático (sem links). Cada projeto tem uma capa de marca padronizada (monograma, nome e a cor
+ * da própria marca), sem capturas de tela. Todas com a mesma proporção, moldura e hierarquia.
  */
 export function PortfolioSection() {
   const { locale } = usePreferences();
@@ -42,8 +50,7 @@ export function PortfolioSection() {
         <ul className="mt-12 grid gap-x-8 gap-y-10 pb-0 sm:grid-cols-2 lg:mt-16 lg:gap-x-10 lg:gap-y-14 lg:pb-20">
           {list.map((p, i) => {
             const category = getProjectCopy(p.id, locale)?.category ?? p.category;
-            const alt = p.gallery[0]?.alt ?? p.title;
-            return (
+                        return (
               <li key={p.id} className={i % 2 === 1 ? "sm:translate-y-12 lg:translate-y-24" : ""}>
                 <m.article
                   initial={reduce ? { opacity: 0 } : { opacity: 0, y: 56, scale: 0.97 }}
@@ -53,34 +60,24 @@ export function PortfolioSection() {
                   className="pf2-card"
                   style={{ ["--pf-accent" as string]: p.accent }}
                 >
-                  <div className="pf2-stage">
-                    <div className="pf2-win">
-                      <div className="pf2-bar" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                      </div>
-                      <div className="pf2-shot">
-                        <Image
-                          src={p.screen}
-                          alt={alt}
-                          fill
-                          sizes="(min-width: 1280px) 520px, (min-width: 640px) 44vw, 90vw"
-                          quality={75}
-                          className="object-cover object-left-top"
-                        />
-                      </div>
-                    </div>
+                  <div className="pf3-stage" data-p={PATTERNS[i % PATTERNS.length]}>
+                    <span className="pf3-glow" aria-hidden="true" />
+                    <span className="pf3-pattern" aria-hidden="true" />
+                    <span className="pf3-arc" aria-hidden="true" />
+                    <span className="pf3-ghost" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="pf3-mono" aria-hidden="true">
+                      {MONOGRAMS[p.id] ?? p.title.slice(0, 2).toUpperCase()}
+                    </span>
+                    <h3 className="pf3-name">{p.title}</h3>
                   </div>
                   <div className="flex items-start justify-between gap-4 px-4 pb-4 pt-5 sm:px-5">
                     <div>
                       <p className="ds-label !text-[var(--ds-accent-text)]">
                         {String(i + 1).padStart(2, "0")} · {category}
                       </p>
-                      <h3 className="mt-2 font-[family-name:var(--font-display)] text-[1.45rem] font-bold tracking-[-0.03em] sm:text-[1.65rem]">
-                        {p.title}
-                      </h3>
-                      <p className="ds-small mt-2 max-w-md !text-[0.9375rem]">{c.shorts[p.id] ?? p.description}</p>
+                      <p className="ds-body mt-3 max-w-md !text-[0.9375rem]">{c.shorts[p.id] ?? p.description}</p>
                     </div>
                   </div>
                   <ul className="flex flex-wrap gap-2 px-4 pb-4 sm:px-5" aria-label="Tecnologias">
