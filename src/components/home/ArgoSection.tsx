@@ -5,7 +5,6 @@ import Image from "next/image";
 import { m, useReducedMotion, useSpring, useMotionValue, useTransform } from "framer-motion";
 import { ArrowUpRight, BarChart3, Boxes, Gauge, Receipt, ShoppingCart, TrendingUp, Users } from "lucide-react";
 import { Button, Container, Eyebrow } from "@/components/ds";
-import { CharacterShot } from "@/components/scene/CharacterShot";
 import { useSectionProgress } from "./motion-bits";
 import { usePreferences } from "@/components/providers/SitePreferences";
 import { projects } from "@/lib/data";
@@ -58,7 +57,6 @@ export function ArgoSection() {
   const rotateX = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [26, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.86, 1]);
   const lift = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, 0]);
-  const tagA = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [50, -10]);
 
   return (
     <section
@@ -161,18 +159,11 @@ export function ArgoSection() {
               <Crop x={930} y={330} w={620} h={260} />
               <span className="argo-float-tag">{c.floats.stock}</span>
             </m.div>
-            <m.div aria-hidden="true" style={{ y: fC, opacity: fOp, z: 110 }} className="argo-float absolute -bottom-10 right-[6%] hidden w-[27%] sm:block">
+            <m.div aria-hidden="true" style={{ y: fC, opacity: fOp, z: 110 }} className="argo-float absolute -bottom-12 left-[6%] hidden w-[27%] sm:block">
               <Crop x={930} y={614} w={620} h={326} />
               <span className="argo-float-tag">{c.floats.flow}</span>
             </m.div>
-            <m.div aria-hidden="true" style={{ y: tagA, opacity: fOp, z: 70 }} className="argo-float absolute -bottom-12 left-[5%] hidden w-[19%] lg:block">
-              <Crop x={316} y={330} w={590} h={610} />
-              <span className="argo-float-tag">{c.floats.chart}</span>
-            </m.div>
           </m.div>
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 right-[-5rem] z-[1] hidden w-[15rem] xl:block">
-            <CharacterShot shot="bust" sizes="240px" decorative className="drop-shadow-[0_0_40px_rgba(255,106,0,0.4)]" />
-          </div>
           <p className="mt-8 text-center font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-white/40 sm:mt-14">{c.floats.note}</p>
         </div>
       </Container>
