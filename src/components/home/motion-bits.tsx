@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { m, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { m, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -83,7 +83,7 @@ function Word({ word, progress, range }: { word: string; progress: MotionValue<n
 export function ScrollWords({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.88", "end 0.55"] });
+  const scrollYProgress = useSectionProgress(ref, ["start 0.88", "end 0.55"]);
   const words = text.split(" ");
 
   if (reduce) return <p className={className}>{text}</p>;
@@ -107,6 +107,19 @@ export function ScrollWords({ text, className }: { text: string; className?: str
 /** Movimento de profundidade ligado à rolagem da seção (transform apenas). `speed` em px totais. */
 export function useParallax(ref: React.RefObject<HTMLElement | null>, from: number, to: number) {
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  return useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [from, to]);
+  const progress = useSectionProgress(ref, ["start end", "end start"]);
+  return useTransform(progress, [0, 1], reduce ? [0, 0] : [from, to]);
+}
+
+/**
+ * Progresso de rolagem de uma seção (0→1) como MotionValue "comum".
+ * O framer-motion pode acelerar valores ligados diretamente ao scroll com ScrollTimeline nativo, e em seções
+ * com `position: sticky` esse intervalo sai errado; copiar para um valor próprio mantém o cálculo em JS, previsível.
+ */
+export function useSectionProgress(ref: React.RefObject<HTMLElement | null>, offset: ["start start" | string, string] = ["start start", "end end"]) {
+  const { scrollYProgress } = useScroll({ target: ref, offset: offset as never });
+  const p = useMotionValue(0);
+  useEffect(() => p.set(scrollYProgress.get()), [p, scrollYProgress]);
+  useMotionValueEvent(scrollYProgress, "change", (v) => p.set(v));
+  return p;
 }

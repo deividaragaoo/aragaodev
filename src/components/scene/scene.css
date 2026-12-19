@@ -1,0 +1,465 @@
+/* Primitivas das cenas 3D (CSS 3D + SVG). Só transform/opacity animam. */
+.holo {
+  position: relative;
+  padding: 0.8rem 0.95rem 0.95rem;
+  border-radius: 1rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  overflow: hidden;
+}
+.holo::before {
+  /* varredura de luz */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 138, 42, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: holo-sweep 7s var(--ds-ease-in-out) infinite;
+  pointer-events: none;
+}
+.holo[data-tone="dark"] {
+  background: linear-gradient(160deg, rgba(43, 45, 51, 0.72), rgba(22, 23, 26, 0.6));
+  border: 1px solid rgba(255, 138, 42, 0.34);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8), 0 0 40px -18px rgba(255, 106, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.holo[data-tone="light"] {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.6));
+  border: 1px solid rgba(255, 106, 0, 0.3);
+  box-shadow: 0 24px 50px -22px rgba(22, 23, 26, 0.35), 0 0 36px -16px rgba(255, 106, 0, 0.5), inset 0 1px 0 #fff;
+  color: #16171a;
+}
+.holo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.holo-label {
+  opacity: 0.78;
+}
+.holo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #ff8a2a;
+  font-weight: 600;
+}
+.holo[data-tone="light"] .holo-status {
+  color: #b83d06;
+}
+.holo-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  animation: hud-blink 2.4s ease-in-out infinite;
+}
+@keyframes holo-sweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  80%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes hud-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Equalizador */
+.hud-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 2.2rem;
+}
+.hud-eq i {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(to top, #ff6a00, #ffb27a);
+  transform-origin: 50% 100%;
+  transform: scaleY(0.3);
+  animation: hud-eq 1.4s ease-in-out infinite alternate;
+}
+@keyframes hud-eq {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Medidor circular */
+.hud-gauge {
+  width: 4.2rem;
+  height: 4.2rem;
+  transform: rotate(-90deg);
+}
+.hud-gauge circle {
+  fill: none;
+  stroke-width: 6;
+}
+.hud-gauge-track {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+.holo[data-tone="light"] .hud-gauge-track {
+  stroke: rgba(22, 23, 26, 0.1);
+}
+.hud-gauge-bar {
+  stroke: #ff6a00;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 18;
+  animation: hud-gauge 4.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 4px rgba(255, 106, 0, 0.7));
+}
+.hud-gauge-inner {
+  stroke: rgba(255, 138, 42, 0.35);
+  stroke-width: 1 !important;
+  stroke-dasharray: 2 4;
+  transform-origin: 50% 50%;
+  animation: spin 18s linear infinite;
+}
+.hud-gauge-needle {
+  display: none;
+}
+@keyframes hud-gauge {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 12;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Linha de atividade */
+.hud-spark {
+  width: 100%;
+  height: 2.4rem;
+  overflow: visible;
+}
+.hud-spark path:first-child {
+  fill: none;
+  stroke: #ff6a00;
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hud-draw 3.4s var(--ds-ease-out) infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 106, 0, 0.7));
+}
+.hud-spark-fill {
+  fill: url(#none);
+  fill: rgba(255, 106, 0, 0.14);
+}
+@keyframes hud-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Grafo de nós */
+.hud-nodes {
+  width: 100%;
+  height: 3.6rem;
+}
+.hud-nodes line {
+  stroke: rgba(255, 138, 42, 0.55);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 3;
+  animation: hud-dash 2.4s linear infinite;
+}
+.hud-nodes circle {
+  fill: #ff6a00;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hud-pulse 2.8s ease-in-out infinite;
+}
+@keyframes hud-dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes hud-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
+}
+
+/* Camadas empilhadas (arquitetura) */
+.hud-layers {
+  position: relative;
+  height: 3.6rem;
+  perspective: 400px;
+}
+.hud-layers i {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 1.4rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(255, 138, 42, 0.7);
+  background: rgba(255, 106, 0, 0.1);
+  transform: rotateX(62deg) translateZ(0);
+  animation: hud-layer 4s ease-in-out infinite;
+}
+.hud-layers i:nth-child(1) { top: 62%; animation-delay: 0s; }
+.hud-layers i:nth-child(2) { top: 44%; animation-delay: 0.25s; }
+.hud-layers i:nth-child(3) { top: 26%; animation-delay: 0.5s; }
+.hud-layers i:nth-child(4) { top: 8%; animation-delay: 0.75s; background: rgba(255, 106, 0, 0.28); }
+@keyframes hud-layer {
+  0%,
+  100% {
+    transform: rotateX(62deg) translateY(0);
+  }
+  50% {
+    transform: rotateX(62deg) translateY(-3px);
+  }
+}
+
+/* Linhas de conexão (SVG) */
+.conn path {
+  fill: none;
+  stroke: rgba(255, 106, 0, 0.6);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 5;
+  animation: hud-dash 3s linear infinite;
+  vector-effect: non-scaling-stroke;
+}
+.conn circle {
+  fill: #ff6a00;
+}
+
+[inert] .hud-eq i,
+[inert] .hud-gauge-bar,
+[inert] .hud-gauge-inner,
+[inert] .hud-spark path,
+[inert] .hud-nodes line,
+[inert] .hud-nodes circle,
+[inert] .hud-layers i,
+[inert] .holo::before,
+[inert] .holo-status i,
+[inert] .conn path {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo::before,
+  .hud-eq i,
+  .hud-gauge-bar,
+  .hud-gauge-inner,
+  .hud-spark path,
+  .hud-nodes line,
+  .hud-nodes circle,
+  .hud-layers i,
+  .holo-status i,
+  .conn path {
+    animation: none !important;
+  }
+  .hud-spark path:first-child {
+    stroke-dashoffset: 0;
+  }
+  .hud-eq i {
+    transform: scaleY(0.7);
+  }
+}
+
+/* ---------- Palco 3D do Hero ---------- */
+.h3d {
+  position: relative;
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+}
+.h3d-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.h3d-in {
+  opacity: 0;
+}
+.h3d[data-ready="true"] .h3d-in {
+  animation: h3d-in 1.3s var(--ds-ease-out) var(--d, 0s) both;
+}
+@keyframes h3d-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.h3d-floor {
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  bottom: 4%;
+  height: 62%;
+  transform: translateZ(-60px) rotateX(76deg);
+  transform-origin: 50% 100%;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 70%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 70%, #000 30%, transparent 100%);
+}
+.h3d-floor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -60px;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(255, 106, 0, 0.55) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(255, 106, 0, 0.55) 1.5px, transparent 1.5px);
+  background-size: 60px 60px;
+  animation: h3d-floor 5s linear infinite;
+}
+@keyframes h3d-floor {
+  to {
+    transform: translateY(60px);
+  }
+}
+.h3d-gyro {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 118%;
+  aspect-ratio: 1;
+  margin-left: -59%;
+  margin-top: -59%;
+  transform-style: preserve-3d;
+}
+.h3d-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 106, 0, 0.55);
+  box-shadow: 0 0 30px -6px rgba(255, 106, 0, 0.45), inset 0 0 30px -10px rgba(255, 106, 0, 0.4);
+}
+.h3d-ring[data-r="a"] {
+  inset: 4%;
+  animation: h3d-ra 26s linear infinite;
+}
+.h3d-ring[data-r="b"] {
+  inset: 14%;
+  border-style: dashed;
+  border-color: rgba(22, 23, 26, 0.35);
+  box-shadow: none;
+  animation: h3d-rb 34s linear infinite;
+}
+.h3d-ring[data-r="c"] {
+  inset: 24%;
+  border-width: 2px;
+  border-color: rgba(255, 138, 42, 0.8);
+  animation: h3d-rc 20s linear infinite;
+}
+@keyframes h3d-ra {
+  from { transform: rotateX(74deg) rotateZ(0deg); }
+  to { transform: rotateX(74deg) rotateZ(360deg); }
+}
+@keyframes h3d-rb {
+  from { transform: rotateY(72deg) rotateZ(18deg) rotateX(0deg); }
+  to { transform: rotateY(72deg) rotateZ(18deg) rotateX(360deg); }
+}
+@keyframes h3d-rc {
+  from { transform: rotateX(58deg) rotateY(-28deg) rotateZ(360deg); }
+  to { transform: rotateX(58deg) rotateY(-28deg) rotateZ(0deg); }
+}
+.h3d-node {
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 9999px;
+  background: #ff6a00;
+  box-shadow: 0 0 0 5px rgba(255, 106, 0, 0.2), 0 0 22px rgba(255, 106, 0, 0.9);
+}
+.h3d-core-glow {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 70%;
+  aspect-ratio: 1;
+  margin-left: -35%;
+  margin-top: -35%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(255, 106, 0, 0.32), transparent 72%);
+}
+.h3d-char {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translateZ(40px);
+}
+.h3d-panel {
+  position: absolute;
+  transform: translateZ(120px);
+}
+.h3d-float {
+  animation: h3d-float 7s ease-in-out infinite;
+}
+@keyframes h3d-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
+.h3d-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(80px);
+  pointer-events: none;
+  overflow: visible;
+}
+[inert] .h3d-floor::before,
+[inert] .h3d-ring,
+[inert] .h3d-float {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .h3d-floor::before,
+  .h3d-ring,
+  .h3d-float {
+    animation: none !important;
+  }
+  .h3d-ring[data-r="a"] { transform: rotateX(74deg); }
+  .h3d-ring[data-r="b"] { transform: rotateY(72deg) rotateZ(18deg); }
+  .h3d-ring[data-r="c"] { transform: rotateX(58deg) rotateY(-28deg); }
+  .h3d[data-ready="true"] .h3d-in {
+    animation: none;
+    opacity: 1;
+  }
+}

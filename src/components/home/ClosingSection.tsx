@@ -76,6 +76,13 @@ export function ClosingSection({ onRequestContact }: { onRequestContact: () => v
               aria-hidden="true"
               className="absolute inset-x-[-10%] bottom-[-10%] top-[12%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.55),transparent_72%)]"
             />
+            <div className="h3d close-rings pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+              <div className="h3d-gyro" style={{ top: "50%" }}>
+                <span className="h3d-ring" data-r="a" />
+                <span className="h3d-ring" data-r="b" />
+                <span className="h3d-ring" data-r="c" />
+              </div>
+            </div>
             <m.div style={{ y: charY, rotate: charRot }} className="relative lg:-ml-6 lg:w-[112%]">
               <Character
                 desktop="bust"

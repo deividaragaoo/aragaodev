@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { HeroSection } from "@/components/home/HeroSection";
+import { CentralScene } from "@/components/home/CentralScene";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { PortfolioSection } from "@/components/home/PortfolioSection";
@@ -69,9 +70,10 @@ export function HomeContent({
       <SiteHeader onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
       <main className="pb-fab-safe">
         <HeroSection onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
+        <CentralScene />
+        <AboutSection />
         <BlackNatalBanner />
         <BlackNatalServices />
-        <AboutSection />
         <ServicesSection />
         <PortfolioSection />
         <ArgoSection />

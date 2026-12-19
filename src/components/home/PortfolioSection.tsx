@@ -9,6 +9,22 @@ import { ease } from "@/lib/motion";
 import { RevealText } from "./motion-bits";
 import { homeCopy } from "./copy";
 
+function tilt(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  el.style.setProperty("--ry", `${x * 10}deg`);
+  el.style.setProperty("--rx", `${-y * 8}deg`);
+  el.style.setProperty("--lx", `${(x + 0.5) * 100}%`);
+  el.style.setProperty("--ly", `${(y + 0.5) * 100}%`);
+}
+function untilt(e: React.PointerEvent<HTMLElement>) {
+  e.currentTarget.style.setProperty("--ry", "0deg");
+  e.currentTarget.style.setProperty("--rx", "0deg");
+}
+
 const FEATURED_ID = "argo-pdv"; // tem seção própria
 const PATTERNS = ["grid", "dots", "lines", "rings", "grid", "dots"] as const;
 const MONOGRAMS: Record<string, string> = {
@@ -57,7 +73,9 @@ export function PortfolioSection() {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, margin: "-8%" }}
                   transition={{ duration: 1, ease: ease.out }}
-                  className="pf2-card"
+                  className="pf2-card pf2-3d"
+                  onPointerMove={tilt}
+                  onPointerLeave={untilt}
                   style={{ ["--pf-accent" as string]: p.accent }}
                 >
                   <div className="pf3-stage" data-p={PATTERNS[i % PATTERNS.length]}>

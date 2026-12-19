@@ -17,7 +17,7 @@ export function AboutSection() {
   const ringY = useParallax(ref, -30, 50);
 
   return (
-    <section id="sobre" ref={ref} className="ds-section relative scroll-mt-20 overflow-hidden" data-tone="white">
+    <section id="sobre" ref={ref} className="ds-section relative z-10 -mt-10 scroll-mt-20 overflow-hidden rounded-t-[2.25rem] shadow-[0_-30px_60px_-30px_rgba(0,0,0,0.45)] lg:-mt-14 lg:rounded-t-[3.5rem]" data-tone="white">
       <Container size="xl" className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Composição do personagem */}
         <m.div

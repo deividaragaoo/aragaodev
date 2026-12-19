@@ -5,6 +5,7 @@ import { Cable, Globe, Layers, Settings2, ShoppingBag, Smartphone, Workflow } fr
 import { Container, Eyebrow } from "@/components/ds";
 import { usePreferences } from "@/components/providers/SitePreferences";
 import { ease } from "@/lib/motion";
+import { EqBars, Gauge, Layers as LayersViz, NodeGraph, Sparkline } from "@/components/scene/hud";
 import { RevealText } from "./motion-bits";
 import { homeCopy } from "./copy";
 
@@ -20,7 +21,6 @@ const spans = [
   "lg:col-span-5",
   "lg:col-span-7",
 ];
-const tones = ["light", "dark", "light", "light", "light", "dark", "light"] as const;
 // Direção de entrada variada para evitar repetição
 const enter = [
   { x: -48, y: 0 },
@@ -33,9 +33,39 @@ const enter = [
 ];
 
 function onMove(e: React.PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  if (e.pointerType === "mouse") {
+    el.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`);
+    el.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - 0.5) * 8}deg`);
+  }
+}
+function onLeave(e: React.PointerEvent<HTMLElement>) {
+  e.currentTarget.style.setProperty("--rx", "0deg");
+  e.currentTarget.style.setProperty("--ry", "0deg");
+}
+
+/** Mini-visual decorativo por módulo (ilustrativo, sem dados reais). */
+function Vis({ i }: { i: number }) {
+  switch (i) {
+    case 0:
+      return (
+        <div className="svc-wire" aria-hidden="true">
+          <i /><i /><i /><b />
+        </div>
+      );
+    case 1: return <NodeGraph />;
+    case 2:
+      return (
+        <div className="svc-phone" aria-hidden="true"><i /><i /><b /></div>
+      );
+    case 3: return <Sparkline />;
+    case 4: return <Gauge />;
+    case 5: return <LayersViz />;
+    default: return <EqBars n={10} />;
+  }
 }
 
 export function ServicesSection() {
@@ -44,8 +74,9 @@ export function ServicesSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="servicos" className="ds-section relative scroll-mt-20" data-tone="light">
-      <Container size="xl">
+    <section id="servicos" className="ds-section ds-tone-dark argo-bg relative scroll-mt-20 overflow-hidden" data-tone="dark">
+      <span aria-hidden="true" className="argo-lines absolute inset-0" />
+      <Container size="xl" className="relative">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <Eyebrow>{c.eyebrow}</Eyebrow>
@@ -80,10 +111,13 @@ export function ServicesSection() {
               >
                 <article
                   onPointerMove={onMove}
-                  data-tone={tones[i]}
+                  onPointerLeave={onLeave}
+                  data-tone="dark"
+                  data-i={i}
                   className="svc-card group flex h-full min-h-[15rem] flex-col justify-between"
                 >
                   <span className="svc-motif" data-m={motifs[i]} aria-hidden="true" />
+                  <span className="svc-vis" aria-hidden="true"><Vis i={i} /></span>
                   <div className="flex items-start justify-between">
                     <span className="svc-ico">
                       <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
@@ -92,7 +126,7 @@ export function ServicesSection() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <div className="mt-10">
+                  <div className="mt-10 sm:pr-[7.25rem]">
                     <h3 className="font-[family-name:var(--font-display)] text-[1.35rem] font-bold leading-tight tracking-[-0.025em] sm:text-[1.5rem]">
                       {s.t}
                     </h3>
