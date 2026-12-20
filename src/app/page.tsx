@@ -25,12 +25,13 @@ export default async function Home() {
   const locale = parseLocale(jar.get("aragao-lang")?.value);
   const theme = parseTheme(jar.get("aragao-theme")?.value);
 
-  // A tela de escolha aparece em todo carregamento do domínio principal (acesso, F5, nova aba).
+  // A tela de seleção inicial foi desativada: o site abre direto na home.
+  // Para reativar, basta passar `showEntryGate` (o componente EntryGate foi mantido).
   return (
     <HomeContent
       initialLocale={locale}
       initialTheme={theme}
-      showEntryGate
+      showEntryGate={false}
     />
   );
 }
