@@ -1,0 +1,79 @@
+/* Cenas imersivas (Digital Dimension) */
+.et-tunnel { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 70% 46%; }
+.et-cam { position: absolute; inset: 0; transform-style: preserve-3d; }
+.et-frame {
+  position: absolute;
+  left: 70%;
+  top: 46%;
+  width: min(58vw, 62rem);
+  height: min(64svh, 40rem);
+  margin: calc(min(64svh, 40rem) / -2) 0 0 calc(min(58vw, 62rem) / -2);
+  border: 2px solid rgba(255, 106, 0, 0.8);
+  border-radius: 6px;
+  box-shadow: 0 0 40px -10px rgba(255, 106, 0, 0.6), inset 0 0 60px -20px rgba(255, 106, 0, 0.4);
+}
+@media (max-width: 1023px) {
+  .et-tunnel { perspective-origin: 56% 34%; }
+  .et-frame { left: 56%; top: 34%; width: 80vw; height: 40svh; margin: -20svh 0 0 -40vw; }
+}
+.et-glow { position: absolute; inset: 8% -20% 0 -20%; border-radius: 9999px; background: radial-gradient(closest-side, rgba(255, 106, 0, 0.25), transparent 70%); }
+
+/* Cena 04 — pilha de camadas */
+.en-stack-wrap { width: min(34rem, 80vw); height: min(34rem, 80vw); margin-top: -4svh; }
+.en-stack { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.en-plate {
+  position: absolute; inset: 14%; border-radius: 1.2rem; border: 2px solid rgba(255, 138, 42, 0.85);
+  background: rgba(20, 20, 24, 0.55); box-shadow: 0 0 50px -14px rgba(255, 106, 0, 0.7);
+}
+.en-plate-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 106, 0, 0.55), rgba(255, 106, 0, 0.12)); }
+.en-plate-grid { position: absolute; inset: 0; border-radius: inherit; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 14% 14%; }
+@media (max-width: 767px) { .en-stack-wrap { width: 78vw; height: 78vw; margin-top: 4svh; } }
+
+/* Cena 05 — ecossistema */
+.eco-bg { background: radial-gradient(60% 70% at 70% 50%, rgba(255, 106, 0, 0.1), transparent 70%), #f6f4f0; }
+.eco-orbit { position: absolute; inset: 6%; transform-style: preserve-3d; }
+.eco-ring { position: absolute; inset: 0; border-radius: 9999px; border: 1.5px solid rgba(255, 106, 0, 0.35); }
+.eco-ring-b { inset: 14%; border-style: dashed; border-color: rgba(22, 23, 26, 0.2); }
+.eco-link { fill: none; stroke: rgba(255, 106, 0, 0.7); stroke-width: 0.35; vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+.eco-core {
+  position: absolute; left: 50%; top: 50%; width: 7.5rem; height: 7.5rem; translate: -50% -50%; border-radius: 9999px; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #ff9a45, #ff6a00 70%); box-shadow: 0 0 70px rgba(255, 106, 0, 0.55); color: #fff; text-align: center;
+  font: 700 0.75rem/1.1 var(--font-display, system-ui); letter-spacing: -0.01em;
+}
+.eco-node {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.95rem; border-radius: 9999px; white-space: nowrap;
+  background: #fff; border: 1px solid rgba(22, 23, 26, 0.12); box-shadow: 0 14px 30px -14px rgba(22, 23, 26, 0.35);
+  font: 600 0.9rem var(--font-display, system-ui); color: #16171a; transition: background 0.3s, color 0.3s, scale 0.3s, border-color 0.3s;
+}
+.eco-node[data-on="true"] { background: #ff6a00; color: #fff; border-color: #ff6a00; scale: 1.14; box-shadow: 0 0 40px -6px rgba(255, 106, 0, 0.7); }
+.eco-line { position: relative; padding-left: 2.4rem; }
+.eco-line::before { content: ""; position: absolute; left: 0.95rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: linear-gradient(var(--color-ds-orange-500), rgba(255, 106, 0, 0.1)); }
+.eco-step { position: relative; margin-bottom: 1.6rem; }
+.eco-dot { position: absolute; left: -2.4rem; top: 0.2rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px; background: #ff6a00; color: #fff; box-shadow: 0 0 0 5px rgba(255, 106, 0, 0.18); }
+.eco-card { padding: 1.1rem 1.1rem 1.2rem; border-radius: 1.4rem; background: #fff; border: 1px solid var(--ds-border); box-shadow: var(--shadow-ds-sm); }
+.eco-card .svc-stage { background: #16171a; }
+html[data-perf="lite"] .eco-core { box-shadow: none; }
+
+/* Cena 06 — galeria horizontal */
+.wk-bg { background: radial-gradient(50% 60% at 70% 50%, rgba(255, 106, 0, 0.1), transparent 70%), #efebe4; }
+.wk-name {
+  position: absolute; left: 4vw; top: 14%; font: 800 clamp(5rem, 15vw, 15rem)/0.9 var(--font-display, system-ui); letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 2px rgba(22, 23, 26, 0.16); white-space: nowrap; pointer-events: none;
+}
+.wk-device-wrap { position: absolute; right: 5vw; top: 50%; width: min(54vw, 52rem); translate: 0 -50%; perspective: 1500px; }
+.wk-device { transform-style: preserve-3d; }
+.wk-info { position: absolute; left: 5vw; bottom: 14%; width: min(30rem, 34vw); }
+@media (max-width: 767px) {
+  .wk-name { top: 11%; -webkit-text-stroke-width: 1.5px; }
+  .wk-device-wrap { right: 3vw; left: 3vw; width: auto; top: 40%; }
+  .wk-info { left: 5vw; right: 5vw; width: auto; bottom: 12%; }
+}
+
+/* Cena 07 — navegação de módulos do ARGO */
+.ag-mod { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.55rem 0.8rem; border-radius: 0.9rem; border: 1px solid transparent; color: #fff; transition: background 0.3s, border-color 0.3s, transform 0.3s; cursor: pointer; }
+.ag-mod:hover { background: rgba(255, 255, 255, 0.05); }
+.ag-mod[data-on="true"] { background: rgba(255, 106, 0, 0.12); border-color: rgba(255, 138, 42, 0.45); transform: translateX(6px); }
+.ag-ico { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 0.7rem; background: rgba(255, 106, 0, 0.16); color: var(--color-ds-orange-400); flex: none; }
+.ag-desc { display: none; }
+.ag-mod[data-on="true"] .ag-desc { display: block; }
+@media (max-width: 1023px) { .ag-desc { display: block; } }

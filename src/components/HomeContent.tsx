@@ -5,12 +5,12 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/home/SiteHeader";
-import { HeroSection } from "@/components/home/HeroSection";
-import { CentralScene } from "@/components/home/CentralScene";
+import { EntryScene } from "@/components/home/scenes/EntryScene";
+import { EngineScene } from "@/components/home/scenes/EngineScene";
+import { EcosystemScene } from "@/components/home/scenes/EcosystemScene";
+import { WorksScene } from "@/components/home/scenes/WorksScene";
+import { ArgoScene } from "@/components/home/scenes/ArgoScene";
 import { AboutSection } from "@/components/home/AboutSection";
-import { ServicesSection } from "@/components/home/ServicesSection";
-import { PortfolioSection } from "@/components/home/PortfolioSection";
-import { ArgoSection } from "@/components/home/ArgoSection";
 import { DifferentialsSection } from "@/components/home/DifferentialsSection";
 import { ClosingSection } from "@/components/home/ClosingSection";
 import "@/components/home/home.css";
@@ -71,15 +71,15 @@ export function HomeContent({
       <div inert={gateOpen} aria-hidden={gateOpen || undefined} className="ds ds-home">
       <SiteHeader onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
       <main className="pb-fab-safe">
-        <HeroSection onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
-        <CentralScene />
+        <EntryScene onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
         <AboutSection />
+        <EngineScene />
+        <EcosystemScene />
+        <WorksScene />
+        <ArgoScene />
+        <DifferentialsSection />
         <BlackNatalBanner />
         <BlackNatalServices />
-        <ServicesSection />
-        <PortfolioSection />
-        <ArgoSection />
-        <DifferentialsSection />
         <ClosingSection onRequestContact={() => setContactPanelOpen(true)} />
       </main>
       <Footer onRequestContact={() => setContactPanelOpen(true)} />

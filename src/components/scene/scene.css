@@ -485,8 +485,5 @@ html[data-perf="lite"] .pf2-card { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0
 html[data-perf="lite"] .svc-vis { filter: none !important; }
 html[data-perf="lite"] .pf2-3d, html[data-perf="lite"] #servicos .svc-card { transform: none !important; }
 
-/* Seções abaixo da dobra só são renderizadas ao se aproximar */
-#servicos, #projetos, #argo-pdv, #contato, #diferenciais {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
+/* Seções abaixo da dobra só são renderizadas ao se aproximar (as cenas fixadas ficam de fora) */
+#diferenciais, #contato { content-visibility: auto; contain-intrinsic-size: auto 800px; }

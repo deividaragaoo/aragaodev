@@ -827,3 +827,5 @@ html[data-perf="lite"] .sv-hero, html[data-perf="lite"] .sv-dot, html[data-perf=
 .pf-base { height: 0.8rem; margin: 0 -4%; border-radius: 0 0 1.2rem 1.2rem / 0 0 0.8rem 0.8rem; background: linear-gradient(180deg, #5a5d66, #2a2c31 70%, #15161a); box-shadow: 0 26px 30px -14px rgba(14, 14, 16, 0.5); }
 .pf-floor { position: absolute; inset: 55% 2% -6% 2%; border-radius: 9999px; background: radial-gradient(closest-side, rgba(255, 106, 0, 0.22), transparent 75%); filter: blur(8px); }
 html[data-perf="lite"] .pf-floor { filter: none; }
+
+.close-panel2 { background: radial-gradient(60% 80% at 85% 100%, rgba(255, 255, 255, 0.35), transparent 65%), linear-gradient(135deg, #ff9a45 0%, #ff6a00 55%, #f25d08 100%); color: #0e0e10; }
