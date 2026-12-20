@@ -1,8 +1,8 @@
 /**
  * Tema de Natal — configuração central.
- * Desative sem alterar código com NEXT_PUBLIC_SEASON=off.
+ * Desligado por padrão. Reative com NEXT_PUBLIC_SEASON=christmas.
  */
-export const CHRISTMAS_ACTIVE = process.env.NEXT_PUBLIC_SEASON !== "off";
+export const CHRISTMAS_ACTIVE = process.env.NEXT_PUBLIC_SEASON === "christmas";
 
 export const christmasLogo = {
   src: "/seasonal/christmas/aragaodev-logo-natal.png",

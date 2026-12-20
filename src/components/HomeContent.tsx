@@ -15,7 +15,7 @@ import { DifferentialsSection } from "@/components/home/DifferentialsSection";
 import { ClosingSection } from "@/components/home/ClosingSection";
 import "@/components/home/home.css";
 import { EntryGate } from "@/components/entry/EntryGate";
-import { BlackNatalBanner, BlackNatalServices, BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
+import { BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
 import { BubbleHat, CHRISTMAS_ACTIVE, GateDecor, SealHat } from "@/seasonal";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SitePreferencesProvider } from "@/components/providers/SitePreferences";
@@ -78,8 +78,6 @@ export function HomeContent({
         <WorksScene />
         <ArgoScene />
         <DifferentialsSection />
-        <BlackNatalBanner />
-        <BlackNatalServices />
         <ClosingSection onRequestContact={() => setContactPanelOpen(true)} />
       </main>
       <Footer onRequestContact={() => setContactPanelOpen(true)} />
