@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { cn } from "@/lib/utils";
 
 const BASE = "/brand/character/aragaodev-character";
@@ -42,5 +42,39 @@ export function CharacterShot({
       className={cn("h-auto w-full select-none", className)}
       draggable={false}
     />
+  );
+}
+
+/**
+ * Enquadramento por largura de tela com UMA única requisição: `<picture>` escolhe o recorte (desktop/mobile)
+ * e o navegador baixa somente o necessário. (Duas <Image> com display:none baixam as duas.)
+ */
+export function CharacterArt({
+  desktop,
+  mobile,
+  sizesDesktop,
+  sizesMobile,
+  breakpoint = 1024,
+  priority,
+  className,
+}: {
+  desktop: Shot;
+  mobile: Shot;
+  sizesDesktop: string;
+  sizesMobile: string;
+  breakpoint?: number;
+  priority?: boolean;
+  className?: string;
+}) {
+  const alt = "Personagem oficial da AragãoDev, de moletom preto com o símbolo A e fones de ouvido";
+  const d = SHOTS[desktop];
+  const m = SHOTS[mobile];
+  const dp = getImageProps({ src: d.src, width: d.width, height: d.height, sizes: sizesDesktop, quality: 85, alt });
+  const mp = getImageProps({ src: m.src, width: m.width, height: m.height, sizes: sizesMobile, quality: 85, alt, priority });
+  return (
+    <picture>
+      <source media={`(min-width: ${breakpoint}px)`} srcSet={dp.props.srcSet} sizes={sizesDesktop} width={d.width} height={d.height} />
+      <img {...mp.props} alt={alt} className={cn("h-auto w-full select-none", className)} draggable={false} />
+    </picture>
   );
 }
