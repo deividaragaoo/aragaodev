@@ -24,7 +24,7 @@ export function AboutSection() {
       <HorizonEdge />
       <div className="mx-auto max-w-[90rem] px-5 sm:px-10 lg:px-[4vw]">
         <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-6">
-          <div className="relative min-h-[11.5rem] lg:col-span-8 lg:min-h-0">
+          <div className="relative min-h-[11.5rem] sm:max-lg:min-h-[22rem] lg:col-span-8 lg:min-h-0">
             <Reveal dir="left">
               <p className="st-eyebrow">{c.eyebrow}</p>
               <h2 className="mf-title mt-5">
@@ -34,7 +34,7 @@ export function AboutSection() {
           </div>
 
           {/* Personagem: busto + lente do rosto */}
-          <Reveal dir="right" className="relative max-lg:absolute max-lg:right-[-6%] max-lg:top-10 max-lg:w-[44%] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:mx-auto lg:w-full lg:max-w-[26rem]">
+          <Reveal dir="right" className="relative max-lg:absolute max-lg:right-[-6%] max-lg:top-10 max-lg:w-[min(44%,19rem)] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:mx-auto lg:w-full lg:max-w-[26rem]">
             <span aria-hidden="true" className="absolute inset-x-[-10%] bottom-0 top-[10%] rounded-t-full bg-[radial-gradient(closest-side,rgba(255,106,0,0.28),transparent_75%)]" />
             <CharacterShot shot="bust" sizes="(min-width: 1024px) 26vw, 44vw" className="relative drop-shadow-[0_24px_32px_rgba(22,23,26,0.3)]" />
             <div aria-hidden="true" className="mf-lens absolute -left-[10%] bottom-[8%] z-10 hidden aspect-square w-[38%] overflow-hidden rounded-full border-[4px] border-white bg-[#ffe9d6] sm:block">
