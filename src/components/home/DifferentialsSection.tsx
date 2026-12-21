@@ -1,49 +1,55 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
-import { Container, Eyebrow, Orbit } from "@/components/ds";
 import { usePreferences } from "@/components/providers/SitePreferences";
-import { ease } from "@/lib/motion";
-import { RevealText } from "./motion-bits";
+import { CharacterArt } from "@/components/scene/CharacterShot";
+import { Reveal } from "./motion-bits";
+import { HorizonEdge } from "./stage/HorizonEdge";
 import { homeCopy } from "./copy";
+import "./stage/stage.css";
 
+/**
+ * Opção B · Cena 04 — Pipeline. Palco escuro com uma linha de processo: seis nós alternando acima e abaixo da linha
+ * (desktop) ou em linha do tempo vertical (mobile). O personagem entra pela direita, em pé sobre a linha.
+ */
 export function DifferentialsSection() {
   const { locale } = usePreferences();
   const c = homeCopy[locale].why;
-  const reduce = useReducedMotion();
 
   return (
-    <section id="diferenciais" className="ds-section relative scroll-mt-20 overflow-hidden" data-tone="light">
-      <Container size="xl" className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="relative lg:col-span-5">
-          <div className="lg:sticky lg:top-32">
-            <Eyebrow>{c.eyebrow}</Eyebrow>
-            <RevealText lines={[c.title]} className="ds-h1 mt-5 !text-[clamp(1.9rem,4vw,3.3rem)]" />
-            <span aria-hidden="true" className="pointer-events-none mt-8 block w-[70%] max-w-xs text-[var(--color-ds-orange-500)] opacity-60 max-lg:hidden">
-              <Orbit className="h-auto w-full" strokeWidth={1.5} />
-            </span>
-          </div>
-        </div>
+    <section id="diferenciais" className="st-dark ds-tone-dark relative scroll-mt-20 overflow-hidden py-20 sm:py-28" data-tone="dark">
+      <HorizonEdge />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(40%_50%_at_85%_55%,rgba(255,106,0,0.22),transparent_70%)]" />
+      <div className="relative mx-auto max-w-[90rem] px-5 sm:px-10 lg:px-[4vw]">
+        <div className="pl-wrap">
+          <Reveal dir="left" className="relative max-lg:pr-[38%] lg:col-span-6 lg:row-start-1 lg:mb-10">
+            <p className="st-eyebrow">{c.eyebrow}</p>
+            <h2 className="mt-4 font-[family-name:var(--font-display)] text-[clamp(1.9rem,3.6vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">{c.title}</h2>
+          </Reveal>
 
-        <ul className="lg:col-span-7">
-          {c.items.map((it, i) => (
-            <m.li
-              key={it.t}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, x: i % 2 ? 40 : -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-6%" }}
-              transition={{ duration: 0.85, ease: ease.out }}
-              className="why-row"
-            >
-              <span className="k">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="font-[family-name:var(--font-display)] text-[1.3rem] font-bold tracking-[-0.025em] sm:text-[1.55rem]">{it.t}</h3>
-                <p className="ds-body mt-1.5 max-w-xl">{it.d}</p>
-              </div>
-            </m.li>
-          ))}
-        </ul>
-      </Container>
+          {/* Personagem: em pé sobre a linha (desktop) / ao lado do título (mobile) */}
+          <Reveal dir="right" delay={0.15} className="pointer-events-none max-lg:absolute max-lg:right-[-4%] max-lg:top-0 max-lg:w-[34%] lg:col-span-2 lg:col-start-7 lg:row-start-2 lg:self-end lg:justify-self-end lg:w-[min(100%,15rem)]" aria-hidden="true">
+            <CharacterArt desktop="full" mobile="bust" sizesDesktop="14vw" sizesMobile="34vw" className="drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)]" />
+          </Reveal>
+
+          <Reveal dir="line" className="pl-line max-lg:hidden" aria-hidden="true" />
+
+          <ol className="pl-list">
+            {c.items.map((it, i) => {
+              const up = i % 2 === 0;
+              const start = i + 1;
+              const place = { ["--c" as string]: start, ["--r" as string]: up ? 2 : 4 } as React.CSSProperties;
+              return (
+                <Reveal as="li" key={it.t} dir={up ? "left" : "right"} delay={i * 0.07} className="pl-node" style={place} data-up={String(up)}>
+                  <span aria-hidden="true" className="pl-dot max-lg:block lg:block" />
+                  <span className="font-mono text-xs text-[var(--color-ds-orange-400)]">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-1.5 font-[family-name:var(--font-display)] text-[1.2rem] font-bold tracking-[-0.025em] text-white">{it.t}</h3>
+                  <p className="mt-1.5 text-[0.9rem] leading-relaxed text-white/70">{it.d}</p>
+                </Reveal>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

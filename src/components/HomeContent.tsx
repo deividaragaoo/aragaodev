@@ -6,8 +6,8 @@ import { useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { HeroStage } from "@/components/home/stage/HeroStage";
-import { EngineScene } from "@/components/home/scenes/EngineScene";
-import { EcosystemScene } from "@/components/home/scenes/EcosystemScene";
+import { HorizonEdge } from "@/components/home/stage/HorizonEdge";
+import { IndexScene } from "@/components/home/scenes/IndexScene";
 import { WorksScene } from "@/components/home/scenes/WorksScene";
 import { ArgoScene } from "@/components/home/scenes/ArgoScene";
 import { AboutSection } from "@/components/home/AboutSection";
@@ -73,14 +73,13 @@ export function HomeContent({
       <main className="pb-fab-safe">
         <HeroStage onRequestContact={() => setContactPanelOpen(true)} />
         <AboutSection />
-        <EngineScene />
-        <EcosystemScene />
+        <IndexScene onRequestContact={() => setContactPanelOpen(true)} />
+        <DifferentialsSection />
         <WorksScene />
         <ArgoScene />
-        <DifferentialsSection />
         <ClosingSection onRequestContact={() => setContactPanelOpen(true)} />
       </main>
-      <Footer onRequestContact={() => setContactPanelOpen(true)} />
+      <div className="ft-rise relative bg-background"><HorizonEdge /><Footer onRequestContact={() => setContactPanelOpen(true)} /></div>
       {contactMounted && (
         <ContactNamePanel
           open={contactPanelOpen}

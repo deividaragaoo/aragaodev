@@ -25,6 +25,7 @@ export const sceneCopy = {
     eco: { eyebrow: "Serviços", title: ["Serviços como", "um ecossistema."], core: "AragãoDev" },
     works: { eyebrow: "Selected works", hint: "Role para navegar" },
     final: { title: ["Vamos construir", "algo", "extraordinário?"], start: "Iniciar projeto", whats: "Falar no WhatsApp" },
+    launch: { title: ["Seu próximo projeto", "começa aqui."] },
   },
   en: {
     entry: {
@@ -49,5 +50,6 @@ export const sceneCopy = {
     eco: { eyebrow: "Services", title: ["Services as", "an ecosystem."], core: "AragãoDev" },
     works: { eyebrow: "Selected works", hint: "Scroll to navigate" },
     final: { title: ["Let's build", "something", "extraordinary?"], start: "Start a project", whats: "Chat on WhatsApp" },
+    launch: { title: ["Your next project", "starts here."] },
   },
 } satisfies Record<Locale, unknown>;

@@ -137,7 +137,7 @@ export function Reveal({
   children,
   ...rest
 }: {
-  dir?: "up" | "left" | "right" | "zoom" | "fade";
+  dir?: "up" | "left" | "right" | "zoom" | "fade" | "line" | "lineR" | "lineY";
   delay?: number;
   as?: "div" | "li" | "p" | "span" | "h2" | "h3" | "ul" | "ol";
   className?: string;
