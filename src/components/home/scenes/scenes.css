@@ -19,15 +19,20 @@
 .et-glow { position: absolute; inset: 8% -20% 0 -20%; border-radius: 9999px; background: radial-gradient(closest-side, rgba(255, 106, 0, 0.25), transparent 70%); }
 
 /* Cena 04 — pilha de camadas */
-.en-stack-wrap { width: min(34rem, 80vw); height: min(34rem, 80vw); margin-top: -4svh; }
-.en-stack { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.en-stack-wrap { width: min(30rem, 80vw); height: min(30rem, 80vw); margin-top: 3rem; }
+.en-stack { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(62deg) rotateZ(-8deg); }
 .en-plate {
   position: absolute; inset: 14%; border-radius: 1.2rem; border: 2px solid rgba(255, 138, 42, 0.85);
   background: rgba(20, 20, 24, 0.55); box-shadow: 0 0 50px -14px rgba(255, 106, 0, 0.7);
 }
 .en-plate-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 106, 0, 0.55), rgba(255, 106, 0, 0.12)); }
 .en-plate-grid { position: absolute; inset: 0; border-radius: inherit; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 14% 14%; }
-@media (max-width: 767px) { .en-stack-wrap { width: 78vw; height: 78vw; margin-top: 4svh; } }
+@media (max-width: 767px) { .en-stack-wrap { width: 78vw; height: 78vw; } }
+.en-plate { opacity: 0.28; transition: opacity 0.6s ease; transition-delay: calc(var(--i, 0) * 0.14s + 0.2s); }
+.en-plate-fill { opacity: 0; transition: opacity 0.6s ease; transition-delay: calc(var(--i, 0) * 0.14s + 0.2s); }
+.en-stage[data-in] .en-plate, html:not([data-js]) .en-plate { opacity: 1; }
+.en-stage[data-in] .en-plate-fill, html:not([data-js]) .en-plate-fill { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .en-plate, .en-plate-fill { opacity: 1; transition: none; } }
 
 /* Cena 05 — ecossistema */
 .eco-bg { background: radial-gradient(60% 70% at 70% 50%, rgba(255, 106, 0, 0.1), transparent 70%), #f6f4f0; }
@@ -74,6 +79,42 @@ html[data-perf="lite"] .eco-core { box-shadow: none; }
 .ag-mod:hover { background: rgba(255, 255, 255, 0.05); }
 .ag-mod[data-on="true"] { background: rgba(255, 106, 0, 0.12); border-color: rgba(255, 138, 42, 0.45); transform: translateX(6px); }
 .ag-ico { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 0.7rem; background: rgba(255, 106, 0, 0.16); color: var(--color-ds-orange-400); flex: none; }
-.ag-desc { display: none; }
-.ag-mod[data-on="true"] .ag-desc { display: block; }
-@media (max-width: 1023px) { .ag-desc { display: block; } }
+.ag-desc { display: block; }
+
+/* ---------- Revelações por rolagem nativa (IntersectionObserver) ---------- */
+html[data-js] [data-rv] { opacity: 0; transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--rv-d, 0s); }
+html[data-js] [data-rv="up"] { transform: translate3d(0, 28px, 0); }
+html[data-js] [data-rv="left"] { transform: translate3d(-56px, 0, 0); }
+html[data-js] [data-rv="right"] { transform: translate3d(56px, 0, 0); }
+html[data-js] [data-rv="zoom"] { transform: scale(0.94); }
+html[data-js] [data-rv][data-in] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-rv] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Abertura (Hero): conteúdo no HTML e visível desde o 1º quadro (só transform; animar opacidade tira o elemento do LCP) ---------- */
+@keyframes hero-in { from { transform: translate3d(0, 22px, 0); } to { transform: none; } }
+.hero-in { animation: hero-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }
+
+/* Ecossistema — lista + mapa (rolagem nativa) */
+.eco-stage { position: relative; aspect-ratio: 1 / 0.92; width: 100%; }
+.eco-item { display: flex; gap: 0.9rem; align-items: flex-start; width: 100%; padding: 0.7rem 0.9rem; border-radius: 1rem; border: 1px solid transparent; cursor: pointer; transition: background 0.3s, border-color 0.3s; }
+.eco-item:hover, .eco-item[data-on="true"] { background: rgba(255, 255, 255, 0.75); border-color: rgba(255, 106, 0, 0.3); }
+.eco-item-ico { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 0.85rem; background: var(--color-ds-orange-50); color: var(--color-ds-orange-700); }
+.eco-link { transition: opacity 0.8s ease; transition-delay: calc(var(--i, 0) * 0.09s + 0.3s); }
+html[data-js] .eco-stage:not([data-in]) .eco-link { opacity: 0; }
+
+/* Galeria horizontal nativa */
+.wk-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; height: min(92svh, 52rem); min-height: 34rem; padding-top: 2.5rem; outline-offset: -4px; }
+.wk-track::-webkit-scrollbar { display: none; }
+.wk-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; overflow: hidden; }
+.wk-arrow { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 9999px; border: 1px solid var(--ds-border-strong); background: rgba(255, 255, 255, 0.7); color: var(--ds-text); cursor: pointer; transition: background 0.2s; }
+.wk-arrow:hover { background: #fff; }
+
+/* ARGO — camadas explodidas por transição CSS ao entrar na tela */
+.ag-float { transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease; transition-delay: 0.35s; }
+html[data-js] .ag-stage:not([data-in]) .ag-float { opacity: 0; transform: translate3d(0, 0, 0); }
+.ag-stage[data-in] .ag-float, html:not([data-js]) .ag-float { opacity: 1; transform: translate3d(var(--dx), var(--dy), var(--dz)); }
+html:not([data-js]) .ag-float { transform: translate3d(var(--dx), var(--dy), var(--dz)); }
+@media (prefers-reduced-motion: reduce) { .ag-float { transition: none; } }

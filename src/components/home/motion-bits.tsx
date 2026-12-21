@@ -123,3 +123,51 @@ export function useSectionProgress(ref: React.RefObject<HTMLElement | null>, off
   useMotionValueEvent(scrollYProgress, "change", (v) => p.set(v));
   return p;
 }
+
+/**
+ * Entrada por rolagem NATIVA: IntersectionObserver + CSS (transform/opacity). Sem scroll controlado, sem JS por quadro.
+ * Sem JS (ou com movimento reduzido) o conteúdo permanece visível: o CSS só esconde com html[data-js].
+ */
+export function Reveal({
+  dir = "up",
+  delay = 0,
+  as: Tag = "div",
+  className,
+  style,
+  children,
+  ...rest
+}: {
+  dir?: "up" | "left" | "right" | "zoom" | "fade";
+  delay?: number;
+  as?: "div" | "li" | "p" | "span" | "h2" | "h3" | "ul" | "ol";
+  className?: string;
+  style?: React.CSSProperties;
+  children?: React.ReactNode;
+} & Omit<React.HTMLAttributes<HTMLElement>, "style" | "className" | "children">) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      el.setAttribute("data-in", "");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          el.setAttribute("data-in", "");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const T = Tag as React.ElementType;
+  return (
+    <T ref={ref} data-rv={dir} className={className} style={{ ...style, ["--rv-d" as string]: `${delay}s` }} {...rest}>
+      {children}
+    </T>
+  );
+}

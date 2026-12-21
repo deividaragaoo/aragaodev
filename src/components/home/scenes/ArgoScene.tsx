@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { m, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, BarChart3, Boxes, Gauge, Receipt, ShoppingCart, TrendingUp, Users } from "lucide-react";
 import { Button, Eyebrow } from "@/components/ds";
 import { usePreferences } from "@/components/providers/SitePreferences";
 import { projects } from "@/lib/data";
-import { useSectionProgress } from "../motion-bits";
+import { Reveal } from "../motion-bits";
 import { homeCopy } from "../copy";
 import "./scenes.css";
 
@@ -29,28 +29,25 @@ function Crop({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   );
 }
 
-function useFloat(ex: MotionValue<number>, dx: number, dy: number, z: number) {
-  return {
-    x: useTransform(ex, (v) => v * dx),
-    y: useTransform(ex, (v) => v * dy),
-    z: useTransform(ex, (v) => v * z),
-    opacity: useTransform(ex, [0, 0.25], [0, 1]),
-  };
+/** Camada "explodida": sai do dashboard para uma profundidade própria quando a cena entra na tela (transição CSS). */
+function Float({ dx, dy, z, className, children }: { dx: number; dy: number; z: number; className: string; children: React.ReactNode }) {
+  return (
+    <div aria-hidden="true" className={`argo-float ag-float absolute ${className}`} style={{ ["--dx" as string]: `${dx}px`, ["--dy" as string]: `${dy}px`, ["--dz" as string]: `${z}px` }}>
+      {children}
+    </div>
+  );
 }
 
 /**
- * Cena 07 — ARGO PDV. Apresentação de produto: o dashboard real fica em perspectiva e, ao rolar, "explode" em camadas
- * (recortes da captura real) em profundidades diferentes, enquanto a navegação lateral percorre os 7 módulos reais.
+ * Cena 07 — ARGO PDV (rolagem nativa). O dashboard real fica em perspectiva e, ao entrar na tela, "explode" em camadas
+ * (recortes da captura real) em profundidades diferentes. Os 7 módulos reais ficam sempre visíveis com suas descrições.
  */
 export function ArgoScene() {
   const { locale } = usePreferences();
   const c = homeCopy[locale].argo;
   const reduce = !!useReducedMotion();
   const argo = projects.find((x) => x.id === "argo-pdv")!;
-  const ref = useRef<HTMLDivElement>(null);
-  const p = useSectionProgress(ref);
   const [idx, setIdx] = useState(0);
-  useMotionValueEvent(p, "change", (v) => setIdx(Math.max(0, Math.min(6, Math.floor(v * 7.4)))));
 
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -65,22 +62,14 @@ export function ArgoScene() {
     py.set(((e.clientY - r.top) / r.height) * 2 - 1);
   };
 
-  const ex = useTransform(p, [0.05, 0.55], reduce ? [0, 0] : [0, 1]); // fator de explosão
-  const baseRY = useTransform(p, [0, 0.5], reduce ? [-16, -16] : [-4, -18]);
-  const baseRX = useTransform(p, [0, 0.5], reduce ? [8, 8] : [2, 8]);
-  const kpi = useFloat(ex, -50, -80, 140);
-  const stock = useFloat(ex, 70, -70, 200);
-  const flow = useFloat(ex, 70, 90, 160);
-  const chart = useFloat(ex, -60, 90, 90);
-
   return (
     <section id="argo-pdv" className="ds-tone-dark scroll-mt-20" data-tone="dark">
-      <div ref={ref} onPointerMove={onMove} className="relative lg:h-[360vh]">
-        <div className="argo-bg relative overflow-hidden py-20 lg:sticky lg:top-0 lg:h-[100svh] lg:py-0">
+      <div onPointerMove={onMove} className="relative">
+        <div className="argo-bg relative overflow-hidden py-20 lg:py-28">
           <span aria-hidden="true" className="argo-lines absolute inset-0" />
-          <div className="relative mx-auto grid h-full max-w-[90rem] items-center gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-6 lg:px-[4vw]">
+          <div className="relative mx-auto grid max-w-[90rem] items-center gap-10 px-5 sm:px-10 lg:grid-cols-12 lg:gap-6 lg:px-[4vw]">
             {/* Identidade + navegação de módulos */}
-            <div className="lg:col-span-5 lg:pt-16">
+            <Reveal dir="left" className="lg:col-span-5">
               <Eyebrow>{c.eyebrow}</Eyebrow>
               <h2 className="mt-5 flex items-center gap-4" aria-label={`${argo.title} ${c.brand}`}>
                 <Image src={argo.logo!} alt="" width={512} height={512} sizes="96px" className="h-14 w-14 shrink-0 drop-shadow-[0_0_28px_rgba(255,106,0,0.55)] sm:h-[4.5rem] sm:w-[4.5rem]" />
@@ -114,26 +103,26 @@ export function ArgoScene() {
                   <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                 </Button>
               </div>
-            </div>
+            </Reveal>
 
             {/* Dashboard real em perspectiva — explode em camadas */}
-            <div className="relative lg:col-span-7" style={{ perspective: 1500 }}>
+            <Reveal dir="right" className="ag-stage relative lg:col-span-7" style={{ perspective: 1500 }}>
               <m.div style={{ rotateY: tY, rotateX: tX, transformStyle: "preserve-3d" }} className="relative mx-auto w-[94%] lg:w-[92%]">
-                <m.div style={{ rotateY: baseRY, rotateX: baseRX, transformStyle: "preserve-3d" }} className="argo-laptop">
+                <div className="argo-laptop" style={{ transform: "rotateY(-16deg) rotateX(8deg)", transformStyle: "preserve-3d" }}>
                   <div className="argo-lid">
                     <div className="argo-screen">
                       <Image src={argo.screen} alt={c.alt} fill sizes="(min-width: 1024px) 52vw, 94vw" quality={80} className="object-cover object-left-top" />
                     </div>
                   </div>
                   <div className="argo-base" aria-hidden="true" />
-                </m.div>
-                <m.div aria-hidden="true" style={kpi} className="argo-float absolute -left-4 top-[2%] hidden w-[30%] sm:block"><Crop x={316} y={150} w={420} h={150} /></m.div>
-                <m.div aria-hidden="true" style={stock} className="argo-float absolute -right-4 top-[6%] hidden w-[28%] sm:block"><Crop x={930} y={330} w={620} h={260} /></m.div>
-                <m.div aria-hidden="true" style={flow} className="argo-float absolute -right-2 bottom-[2%] hidden w-[30%] sm:block"><Crop x={930} y={614} w={620} h={326} /></m.div>
-                <m.div aria-hidden="true" style={chart} className="argo-float absolute -left-2 bottom-[-2%] hidden w-[22%] sm:block"><Crop x={316} y={330} w={590} h={610} /></m.div>
+                </div>
+                <Float dx={-50} dy={-80} z={140} className="-left-4 top-[2%] hidden w-[30%] sm:block"><Crop x={316} y={150} w={420} h={150} /></Float>
+                <Float dx={70} dy={-70} z={200} className="-right-4 top-[6%] hidden w-[28%] sm:block"><Crop x={930} y={330} w={620} h={260} /></Float>
+                <Float dx={70} dy={90} z={160} className="-right-2 bottom-[2%] hidden w-[30%] sm:block"><Crop x={930} y={614} w={620} h={326} /></Float>
+                <Float dx={-60} dy={90} z={90} className="-left-2 bottom-[-2%] hidden w-[22%] sm:block"><Crop x={316} y={330} w={590} h={610} /></Float>
               </m.div>
               <p className="mt-10 text-center font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-white/40">{c.floats.note}</p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

@@ -71,7 +71,7 @@ export function HomeContent({
       <div inert={gateOpen} aria-hidden={gateOpen || undefined} className="ds ds-home">
       <SiteHeader onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
       <main className="pb-fab-safe">
-        <EntryScene onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
+        <EntryScene onRequestContact={() => setContactPanelOpen(true)} />
         <AboutSection />
         <EngineScene />
         <EcosystemScene />
