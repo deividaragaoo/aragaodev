@@ -6,7 +6,7 @@ import { Eyebrow } from "@/components/ds";
 import { usePreferences } from "@/components/providers/SitePreferences";
 import { CharacterShot } from "@/components/scene/CharacterShot";
 import { ease } from "@/lib/motion";
-import { useParallax } from "./motion-bits";
+import { Reveal, useParallax } from "./motion-bits";
 import { homeCopy } from "./copy";
 
 /**
@@ -33,6 +33,9 @@ export function AboutSection() {
       className="ds-section relative z-10 -mt-10 scroll-mt-20 overflow-hidden rounded-t-[2.25rem] bg-white shadow-[0_-30px_60px_-30px_rgba(0,0,0,0.5)] lg:-mt-14 lg:rounded-t-[3.5rem]"
       data-tone="white"
     >
+      {/* Horizonte: a linha laranja do palco continua na borda da seção, abrindo dos dois lados */}
+      <Reveal dir="left" aria-hidden="true" className="ab-edge ab-edge-l" />
+      <Reveal dir="right" aria-hidden="true" className="ab-edge ab-edge-r" />
       {/* Régua laranja — entra pela direita */}
       <m.span
         aria-hidden="true"

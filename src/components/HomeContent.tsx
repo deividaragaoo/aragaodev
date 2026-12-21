@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/home/SiteHeader";
-import { EntryScene } from "@/components/home/scenes/EntryScene";
+import { HeroStage } from "@/components/home/stage/HeroStage";
 import { EngineScene } from "@/components/home/scenes/EngineScene";
 import { EcosystemScene } from "@/components/home/scenes/EcosystemScene";
 import { WorksScene } from "@/components/home/scenes/WorksScene";
@@ -71,7 +71,7 @@ export function HomeContent({
       <div inert={gateOpen} aria-hidden={gateOpen || undefined} className="ds ds-home">
       <SiteHeader onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
       <main className="pb-fab-safe">
-        <EntryScene onRequestContact={() => setContactPanelOpen(true)} />
+        <HeroStage onRequestContact={() => setContactPanelOpen(true)} />
         <AboutSection />
         <EngineScene />
         <EcosystemScene />
