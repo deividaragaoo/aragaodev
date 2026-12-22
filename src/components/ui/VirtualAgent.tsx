@@ -100,7 +100,7 @@ export function VirtualAgent({ hidden = false }: VirtualAgentProps) {
 
                     <div className="flex items-center gap-3 pr-8">
                       <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#ff8a2a]/60 bg-[#ffe9d6]">
-                        <CharacterShot shot="face" decorative sizes="48px" className="!h-full !w-full scale-110 object-cover object-top" />
+                        <CharacterShot who="ela" shot="face" decorative sizes="48px" className="!h-full !w-full scale-110 object-cover object-top" />
                       </span>
                       <span className="min-w-0">
                         <span className="block font-[family-name:var(--font-display)] text-[0.9375rem] font-bold leading-tight">AragãoDev</span>
@@ -138,7 +138,7 @@ export function VirtualAgent({ hidden = false }: VirtualAgentProps) {
             whileTap={{ scale: 0.94 }}
           >
             <span className="relative block h-full w-full overflow-hidden rounded-full bg-[#ffe9d6]">
-              <CharacterShot shot="face" decorative sizes="56px" className="!h-full !w-full scale-110 object-cover object-top" />
+              <CharacterShot who="ela" shot="face" decorative sizes="56px" className="!h-full !w-full scale-110 object-cover object-top" />
             </span>
             {minimized && (
               <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-[#111113] bg-[#25D366]" />

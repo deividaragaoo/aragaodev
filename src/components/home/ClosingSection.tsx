@@ -36,8 +36,16 @@ export function ClosingSection({ onRequestContact }: { onRequestContact: () => v
           </h2>
         </Reveal>
 
-        <Reveal dir="right" delay={0.1} className="pointer-events-none relative z-[5] mx-auto mt-6 w-[min(66vw,19rem)] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-[min(100%,28rem)] lg:self-end">
-          <CharacterArt desktop="full" mobile="bust" sizesDesktop="30vw" sizesMobile="66vw" className="drop-shadow-[0_30px_50px_rgba(0,0,0,0.7)] max-lg:[mask-image:linear-gradient(to_bottom,#000_82%,transparent)]" />
+        {/* As duas mascotes juntas: mesmo chão, mesmo palco */}
+        <Reveal dir="right" delay={0.1} className="pointer-events-none relative z-[5] mx-auto mt-6 w-[min(92vw,26rem)] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-[min(48rem,44vw)] lg:justify-self-end lg:self-end">
+          <div className="flex items-end justify-center max-lg:[mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
+            <div className="relative z-[1] w-[56%] -mr-[14%]">
+              <CharacterArt who="ela" desktop="full" mobile="bust" sizesDesktop="20vw" sizesMobile="50vw" className="drop-shadow-[0_30px_50px_rgba(0,0,0,0.7)]" />
+            </div>
+            <div className="relative z-[2] w-[56%]">
+              <CharacterArt desktop="full" mobile="bust" sizesDesktop="20vw" sizesMobile="50vw" className="drop-shadow-[0_30px_50px_rgba(0,0,0,0.7)]" />
+            </div>
+          </div>
         </Reveal>
 
         <Reveal dir="left" delay={0.15} className="relative z-10 pb-16 pt-2 lg:col-span-7 lg:row-start-2 lg:pb-20">
