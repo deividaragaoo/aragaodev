@@ -1,7 +1,7 @@
 "use client";
 
 import { usePreferences } from "@/components/providers/SitePreferences";
-import { CharacterArt } from "@/components/scene/CharacterShot";
+import { CharacterShot } from "@/components/scene/CharacterShot";
 import { Reveal } from "./motion-bits";
 import { HorizonEdge } from "./stage/HorizonEdge";
 import { homeCopy } from "./copy";
@@ -9,7 +9,7 @@ import "./stage/stage.css";
 
 /**
  * Opção B · Cena 04 — Pipeline. Palco escuro com uma linha de processo: seis nós alternando acima e abaixo da linha
- * (desktop) ou em linha do tempo vertical (mobile). O personagem entra pela direita, em pé sobre a linha.
+ * (desktop) ou em linha do tempo vertical (mobile). As mascotes aparecem como figurinhas de rosto.
  */
 export function DifferentialsSection() {
   const { locale } = usePreferences();
@@ -26,9 +26,12 @@ export function DifferentialsSection() {
             <h2 className="mt-4 font-[family-name:var(--font-display)] text-[clamp(1.9rem,3.6vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">{c.title}</h2>
           </Reveal>
 
-          {/* Personagem: em pé sobre a linha (desktop) / ao lado do título (mobile) */}
-          <Reveal dir="right" delay={0.15} className="pointer-events-none max-lg:absolute max-lg:right-[-4%] max-lg:top-0 max-lg:w-[34%] lg:col-span-2 lg:col-start-7 lg:row-start-2 lg:self-end lg:justify-self-end lg:w-[min(100%,15rem)]" aria-hidden="true">
-            <CharacterArt desktop="full" mobile="bust" sizesDesktop="14vw" sizesMobile="34vw" className="drop-shadow-[0_20px_30px_rgba(0,0,0,0.6)]" />
+          {/* As duas mascotes em "figurinhas" cartoon: só o rosto, lado a lado sobre a linha (desktop) / ao lado do título (mobile) */}
+          <Reveal dir="zoom" delay={0.15} className="pointer-events-none max-lg:absolute max-lg:right-1 max-lg:top-0 max-lg:w-[min(36%,12rem)] lg:col-span-2 lg:col-start-7 lg:row-start-2 lg:self-end lg:justify-self-end lg:w-[min(100%,17rem)] lg:pb-4" aria-hidden="true">
+            <div className="pl-heads">
+              <span className="pl-head pl-head-a"><CharacterShot who="ela" shot="face" decorative sizes="(min-width: 1024px) 10vw, 22vw" /></span>
+              <span className="pl-head pl-head-b"><CharacterShot who="ele" shot="face" decorative sizes="(min-width: 1024px) 10vw, 22vw" /></span>
+            </div>
           </Reveal>
 
           <Reveal dir="line" className="pl-line max-lg:hidden" aria-hidden="true" />
