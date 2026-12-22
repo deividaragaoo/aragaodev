@@ -28,6 +28,7 @@ export function JsonLd() {
       },
       image: `${SITE_URL}/opengraph-image.png`,
       description: SITE_DESCRIPTION,
+      slogan: "Tecnologia que transforma negócios.",
       email: contact.email,
       telephone: "+55-71-98157-9082",
       // Sem endereço de rua: apenas a localização comercial (cidade/estado/país).
@@ -43,11 +44,14 @@ export function JsonLd() {
         { "@type": "Country", name: "Brasil" },
       ],
       knowsAbout: [
+        "Desenvolvimento de software",
+        "Soluções digitais",
         "Desenvolvimento de sites",
         "Desenvolvimento de sistemas",
         "Desenvolvimento de aplicativos",
         "Plataformas SaaS",
         "Automação empresarial",
+        "Integração de sistemas",
       ],
       sameAs: [contact.instagram.url],
       hasOfferCatalog: {
