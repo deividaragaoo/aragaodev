@@ -18,10 +18,10 @@ export const homeCopy = {
       close: "Fechar menu",
     },
     hero: {
-      badge: "Software house · Feira de Santana, BA",
+      badge: "Empresa de tecnologia · Feira de Santana, BA",
       lines: ["Transformamos ideias", "em experiências", "digitais"],
       accent: "extraordinárias.",
-      lead: "Sites, sistemas e plataformas para empresas, com design refinado e engenharia sólida.",
+      lead: "Desenvolvimento de software e soluções digitais para empresas, com design refinado e engenharia sólida.",
       start: "Iniciar projeto",
       work: "Conhecer trabalhos",
       scroll: "Role para explorar",
@@ -30,8 +30,9 @@ export const homeCopy = {
     },
     about: {
       eyebrow: "Sobre a AragãoDev",
+      title: ["Empresa de", "tecnologia."],
       statement:
-        "Somos uma software house que projeta e desenvolve sites, sistemas e plataformas digitais com design refinado, performance e atendimento próximo, em todo o Brasil.",
+        "Somos uma empresa de tecnologia especializada em desenvolvimento de software e soluções digitais, com design refinado, performance e atendimento próximo, em todo o Brasil.",
       pillars: [
         { k: "01", t: "Design com intenção", d: "Interfaces limpas, hierarquia clara e acabamento que reflete a qualidade da sua marca." },
         { k: "02", t: "Engenharia sólida", d: "Código organizado e arquitetura preparada para crescer junto com o seu negócio." },
@@ -41,7 +42,7 @@ export const homeCopy = {
     services: {
       eyebrow: "Serviços",
       title: "Soluções digitais sob medida, do design ao deploy.",
-      lead: "Cada projeto é pensado para o seu negócio, com tecnologia moderna e acabamento premium.",
+      lead: "Plataformas, sistemas, aplicativos e automações pensados para o seu negócio, com tecnologia moderna e acabamento premium.",
       items: [
         { t: "Sites profissionais", d: "Sites institucionais, comerciais e landing pages rápidos, bonitos e preparados para o Google." },
         { t: "Sistemas personalizados", d: "Soluções sob medida, com painéis administrativos, gestão e regras do seu negócio." },
@@ -102,7 +103,7 @@ export const homeCopy = {
       start: "Iniciar projeto",
       whats: "Falar no WhatsApp",
     },
-    footer: { links: "Navegação", services: "Serviços", contact: "Contato", blurb: "Software house premium. Design refinado, código de excelência." },
+    footer: { links: "Navegação", services: "Serviços", contact: "Contato", blurb: "Empresa de tecnologia especializada em desenvolvimento de software e soluções digitais." },
   },
   en: {
     nav: {
@@ -116,10 +117,10 @@ export const homeCopy = {
       close: "Close menu",
     },
     hero: {
-      badge: "Software house · Feira de Santana, Brazil",
+      badge: "Technology company · Feira de Santana, Brazil",
       lines: ["We turn ideas into", "digital experiences", "that are"],
       accent: "extraordinary.",
-      lead: "Websites, systems and platforms for companies, with refined design and solid engineering.",
+      lead: "Software development and digital solutions for companies, with refined design and solid engineering.",
       start: "Start a project",
       work: "See our work",
       scroll: "Scroll to explore",
@@ -128,8 +129,9 @@ export const homeCopy = {
     },
     about: {
       eyebrow: "About AragãoDev",
+      title: ["Technology", "company."],
       statement:
-        "We are a software house that designs and builds websites, systems and digital platforms with refined design, performance and close support, across Brazil.",
+        "We are a technology company specialized in software development and digital solutions, with refined design, performance and close support, across Brazil.",
       pillars: [
         { k: "01", t: "Design with intent", d: "Clean interfaces, clear hierarchy and a finish that reflects the quality of your brand." },
         { k: "02", t: "Solid engineering", d: "Organized code and an architecture ready to grow with your business." },
@@ -139,7 +141,7 @@ export const homeCopy = {
     services: {
       eyebrow: "Services",
       title: "Tailor-made digital solutions, from design to deploy.",
-      lead: "Every project is shaped around your business, with modern technology and a premium finish.",
+      lead: "Platforms, systems, apps and automations shaped around your business, with modern technology and a premium finish.",
       items: [
         { t: "Professional websites", d: "Institutional and commercial websites and landing pages that are fast, beautiful and search-ready." },
         { t: "Custom systems", d: "Tailor-made solutions with admin panels, management and your business rules." },
@@ -200,7 +202,7 @@ export const homeCopy = {
       start: "Start a project",
       whats: "Chat on WhatsApp",
     },
-    footer: { links: "Navigation", services: "Services", contact: "Contact", blurb: "Premium software house. Refined design, excellent code." },
+    footer: { links: "Navigation", services: "Services", contact: "Contact", blurb: "Technology company specialized in software development and digital solutions." },
   },
 } satisfies Record<Locale, unknown>;
 

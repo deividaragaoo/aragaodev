@@ -5,7 +5,7 @@ Site oficial: https://www.aragaodev.com/
 
 ## Sobre a empresa
 
-AragãoDev é uma empresa de desenvolvimento de software e soluções digitais com sede comercial em Feira de Santana, Bahia, Brasil. Desenvolve sites, sistemas, aplicativos, plataformas SaaS e automações empresariais sob medida, com foco em performance, gestão e resultado para o negócio do cliente. O atendimento é feito de forma remota para empresas de todo o Brasil.
+AragãoDev é uma empresa de tecnologia especializada em desenvolvimento de software e soluções digitais, com sede comercial em Feira de Santana, Bahia, Brasil. Desenvolve sites, sistemas, aplicativos, plataformas SaaS e automações empresariais sob medida, com foco em performance, gestão e resultado para o negócio do cliente. O atendimento é feito de forma remota para empresas de todo o Brasil.
 
 Nome da marca: AragãoDev (também escrito "Aragão Dev").
 

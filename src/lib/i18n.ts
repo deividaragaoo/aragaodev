@@ -178,7 +178,7 @@ export const dictionary = {
       light: "Modo claro",
     },
     hero: {
-      badge: "Software House • Atendimento em todo o Brasil",
+      badge: "Empresa de Tecnologia • Atendimento em todo o Brasil",
       titleLead: "Produtos digitais",
       titleMid: "com padrão ",
       titleAccent: "premium",
@@ -276,7 +276,7 @@ export const dictionary = {
       portfolio: "Ver portfólio",
     },
     footer: {
-      blurb: "Software house premium. Design refinado, código de excelência.",
+      blurb: "Empresa de tecnologia especializada em desenvolvimento de software e soluções digitais.",
       links: "Links",
       services: "Serviços",
       contact: "Contato",
@@ -324,6 +324,7 @@ export const dictionary = {
         "Vamos fechar um projeto?",
         "Posso te ajudar a tirar sua ideia do papel.",
         "Respondo rápido no WhatsApp.",
+        "Tecnologia que transforma negócios.",
       ],
       whatsappMessage:
         "Olá! Vi o site da Aragão Dev e gostaria de fechar um projeto.",
@@ -347,7 +348,7 @@ export const dictionary = {
       light: "Light mode",
     },
     hero: {
-      badge: "Software House • Serving companies across Brazil",
+      badge: "Technology Company • Serving companies across Brazil",
       titleLead: "Digital products",
       titleMid: "with a ",
       titleAccent: "premium",
@@ -445,7 +446,7 @@ export const dictionary = {
       portfolio: "View portfolio",
     },
     footer: {
-      blurb: "Premium software house. Refined design, excellent code.",
+      blurb: "Technology company specialized in software development and digital solutions.",
       links: "Links",
       services: "Services",
       contact: "Contact",
@@ -493,6 +494,7 @@ export const dictionary = {
         "Shall we start a project?",
         "I can help you take your idea off the page.",
         "I reply quickly on WhatsApp.",
+        "Technology that transforms businesses.",
       ],
       whatsappMessage:
         "Hi! I saw the Aragão Dev website and I'd like to start a project.",

@@ -28,7 +28,7 @@ export function AboutSection() {
             <Reveal dir="left">
               <p className="st-eyebrow">{c.eyebrow}</p>
               <h2 className="mf-title mt-5">
-                Software<br /><span className="text-[var(--color-ds-orange-500)]">house.</span>
+                {c.title[0]}<br /><span className="text-[var(--color-ds-orange-500)]">{c.title[1]}</span>
               </h2>
             </Reveal>
           </div>
