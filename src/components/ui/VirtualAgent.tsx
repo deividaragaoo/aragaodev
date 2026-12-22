@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, m as motion } from "framer-motion";
-import { MessageCircle, Sparkles, X } from "lucide-react";
+import { MessageCircle, X } from "lucide-react";
+import { CharacterShot } from "@/components/scene/CharacterShot";
 import { contact } from "@/lib/data";
-import { cn } from "@/lib/utils";
 import { usePreferences } from "@/components/providers/SitePreferences";
 
 interface VirtualAgentProps {
@@ -70,7 +70,7 @@ export function VirtualAgent({ hidden = false }: VirtualAgentProps) {
     <AnimatePresence>
       {visible && (
         <div
-          className="fixed z-[80] flex flex-col items-end gap-2.5 sm:gap-3 pointer-events-none"
+          className="fixed z-[80] flex flex-col items-end gap-3 pointer-events-none"
           style={{
             bottom: "max(1rem, env(safe-area-inset-bottom, 0px))",
             right: "max(1rem, env(safe-area-inset-right, 0px))",
@@ -80,58 +80,52 @@ export function VirtualAgent({ hidden = false }: VirtualAgentProps) {
             {!minimized && (
               <motion.div
                 key="bubble"
-                initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                initial={{ opacity: 0, y: 10, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto relative w-[min(16.5rem,calc(100vw-5.5rem))] sm:w-[min(18rem,calc(100vw-5.5rem))]"
+                exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-auto relative w-[min(19rem,calc(100vw-2rem))]"
               >
-                <button
-                  type="button"
-                  onClick={() => setMinimized(true)}
-                  aria-label={t.agent.minimize}
-                    className="absolute -top-2 -right-2 z-10 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-elevated text-muted hover:text-foreground transition-colors"
-                >
-                  <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </button>
+                {/* Borda em degradê laranja (1px) ao redor do cartão grafite */}
+                <div className="rounded-[1.4rem] bg-gradient-to-br from-[#ff8a2a]/70 via-white/10 to-white/5 p-px shadow-[0_28px_60px_-18px_rgba(0,0,0,0.7),0_0_44px_-14px_rgba(255,106,0,0.45)]">
+                  <div className="relative rounded-[calc(1.4rem-1px)] bg-[#111113] p-4 text-white">
+                    <button
+                      type="button"
+                      onClick={() => setMinimized(true)}
+                      aria-label={t.agent.minimize}
+                      className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full text-white/55 transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
 
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative block rounded-2xl border border-border bg-elevated p-3.5 sm:p-4 shadow-[0_16px_48px_rgba(0,0,0,0.18)] transition-colors duration-300 hover:border-[#25D366]/30 active:scale-[0.99]"
-                >
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-40" />
-                      <span className="relative inline-flex h-full w-full rounded-full bg-[#25D366]" />
-                    </span>
-                    <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-muted">
-                      {t.agent.title}
-                    </span>
+                    <div className="flex items-center gap-3 pr-8">
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#ff8a2a]/60 bg-[#ffe9d6]">
+                        <CharacterShot shot="face" decorative sizes="48px" className="!h-full !w-full scale-110 object-cover object-top" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-[family-name:var(--font-display)] text-[0.9375rem] font-bold leading-tight">AragãoDev</span>
+                        <span className="mt-1 flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-white/55">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                          {t.agent.title}
+                        </span>
+                      </span>
+                    </div>
+
+                    <p className="mt-4 min-h-[2.8rem] rounded-2xl rounded-tl-md bg-white/[0.06] px-3.5 py-3 text-[0.9rem] leading-snug text-white/90" aria-live="polite">
+                      {typedText}
+                    </p>
+
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff6a00] to-[#ff8a2a] px-4 py-3 text-[0.875rem] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(255,106,0,0.8)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      {t.agent.whatsapp}
+                    </a>
                   </div>
-
-                  <p className="min-h-[2.25rem] sm:min-h-[2.5rem] text-left text-[13px] sm:text-sm leading-relaxed text-foreground font-light">
-                    {typedText}
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{ opacity: [1, 0, 1] }}
-                      transition={{ duration: 0.9, repeat: Infinity }}
-                      className="ml-0.5 inline-block h-3.5 w-0.5 translate-y-0.5 bg-accent-orange"
-                    />
-                  </p>
-
-                  <span className="mt-2.5 sm:mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#34eb7a] group-hover:text-[#25D366] transition-colors">
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t.agent.whatsapp}</span>
-                    <span className="sm:hidden">WhatsApp</span>
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-1.5 right-5 h-3 w-3 rotate-45 border-r border-b border-border bg-elevated"
-                  />
-                </a>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -140,23 +134,14 @@ export function VirtualAgent({ hidden = false }: VirtualAgentProps) {
             type="button"
             onClick={() => setMinimized((current) => !current)}
             aria-label={minimized ? t.agent.open : t.agent.close}
-            className={cn(
-              "pointer-events-auto relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-border bg-elevated shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition-all duration-300 hover:border-accent-orange/40 active:scale-95",
-              minimized && "ring-1 ring-[#25D366]/30"
-            )}
+            className="pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#ff8a2a] to-[#ff6a00] p-[2px] shadow-[0_14px_32px_-10px_rgba(255,106,0,0.7),0_0_0_4px_rgba(17,17,19,0.85)] transition-transform duration-200 hover:scale-105 active:scale-95"
             whileTap={{ scale: 0.94 }}
           >
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-0 rounded-full bg-gradient-to-br from-accent-red/20 to-accent-orange/20"
-              animate={{ opacity: [0.4, 0.7, 0.4] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <span className="relative flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-gradient-to-br from-accent-red to-accent-orange text-white">
-              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.75} />
+            <span className="relative block h-full w-full overflow-hidden rounded-full bg-[#ffe9d6]">
+              <CharacterShot shot="face" decorative sizes="56px" className="!h-full !w-full scale-110 object-cover object-top" />
             </span>
             {minimized && (
-              <span className="absolute top-0 right-0 h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full border-2 border-elevated bg-[#25D366]" />
+              <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-[#111113] bg-[#25D366]" />
             )}
           </motion.button>
         </div>
