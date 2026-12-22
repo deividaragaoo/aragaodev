@@ -51,16 +51,16 @@ html[data-theme="light"] {
 
 html {
   /* Escala geral reduzida: menos "zoom", mais respiro. Tudo em rem acompanha. */
-  font-size: 93.75%;
+  font-size: 91%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
 }
 
 @media (min-width: 1024px) {
-  html { font-size: 85%; }
+  html { font-size: 78%; }
 }
 @media (min-width: 1700px) {
-  html { font-size: 90%; }
+  html { font-size: 84%; }
 }
 
 body {
