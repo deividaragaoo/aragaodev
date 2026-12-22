@@ -18,7 +18,7 @@ export function AboutSection() {
   return (
     <section
       id="sobre"
-      className="relative z-10 -mt-10 scroll-mt-20 overflow-hidden rounded-t-[2.25rem] bg-white py-16 shadow-[0_-30px_60px_-30px_rgba(0,0,0,0.6)] sm:py-24 lg:-mt-14 lg:rounded-t-[3.5rem] lg:py-32"
+      className="relative z-10 scroll-mt-20 overflow-hidden bg-white py-16 sm:py-24 lg:py-32"
       data-tone="white"
     >
       <HorizonEdge />
