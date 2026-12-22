@@ -14,6 +14,7 @@ import { AboutSection } from "@/components/home/AboutSection";
 import { DifferentialsSection } from "@/components/home/DifferentialsSection";
 import { ClosingSection } from "@/components/home/ClosingSection";
 import "@/components/home/home.css";
+import { BrandIntro } from "@/components/intro/BrandIntro";
 import { EntryGate } from "@/components/entry/EntryGate";
 import { BlackNatalGateBadge, CAMPAIGN_ID } from "@/campaign/black-natal";
 import { BubbleHat, CHRISTMAS_ACTIVE, GateDecor, SealHat } from "@/seasonal";
@@ -68,6 +69,7 @@ export function HomeContent({
           decor={CHRISTMAS_ACTIVE ? <GateDecor /> : null}
           bubbleAdornment={CHRISTMAS_ACTIVE ? <BubbleHat /> : null}
         />}
+      <BrandIntro />
       <div inert={gateOpen} aria-hidden={gateOpen || undefined} className="ds ds-home">
       <SiteHeader onRequestContact={() => setContactPanelOpen(true)} ready={!gateOpen} />
       <main className="pb-fab-safe">

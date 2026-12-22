@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import { cookies } from "next/headers";
 import { htmlLang, parseLocale, parseTheme } from "@/lib/i18n";
 import { PREFERENCE_SCRIPT } from "@/lib/preferences-script";
+import { INTRO_SCRIPT } from "@/components/intro/intro-script";
 import { SeasonalLayer, season, siteIcons } from "@/seasonal";
 import { SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { CookieBanner } from "@/components/analytics/CookieBanner";
@@ -82,6 +83,7 @@ export default async function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFERENCE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
         <JsonLd />
