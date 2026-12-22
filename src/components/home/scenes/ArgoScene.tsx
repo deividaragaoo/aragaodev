@@ -90,7 +90,7 @@ export function ArgoScene() {
         {/* Personagem em escala (somente desktop) */}
         <Reveal dir="left" delay={0.1} className="pointer-events-none hidden lg:col-span-3 lg:block lg:self-end" aria-hidden="true">
           <div className="mx-auto w-[min(100%,15rem)]">
-            <CharacterArt desktop="full" mobile="bust" sizesDesktop="15vw" sizesMobile="1px" className="drop-shadow-[0_24px_36px_rgba(0,0,0,0.7)]" />
+            <CharacterArt who="ela" desktop="full" mobile="bust" sizesDesktop="15vw" sizesMobile="1px" className="drop-shadow-[0_24px_36px_rgba(0,0,0,0.7)]" />
           </div>
         </Reveal>
 

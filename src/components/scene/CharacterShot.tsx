@@ -10,7 +10,23 @@ const SHOTS = {
   shoes: { src: `${BASE}-shoes.webp`, width: 570, height: 214 },
 } as const;
 
+/** Segunda mascote oficial (feminina). Recortes literais do arquivo enviado; sem redesenho, espelhamento ou deformação. */
+const BASE_ELA = "/brand/character/aragaodev-mascote-feminina";
+const SHOTS_ELA = {
+  full: { src: `${BASE_ELA}-full.webp`, width: 1024, height: 1536 },
+  bust: { src: `${BASE_ELA}-bust.webp`, width: 620, height: 720 },
+  torso: { src: `${BASE_ELA}-bust.webp`, width: 620, height: 720 },
+  face: { src: `${BASE_ELA}-face.webp`, width: 400, height: 400 },
+  shoes: { src: `${BASE_ELA}-full.webp`, width: 1024, height: 1536 },
+} as const;
+
 export type Shot = keyof typeof SHOTS;
+export type Mascot = "ele" | "ela";
+const pick = (who: Mascot) => (who === "ela" ? SHOTS_ELA : SHOTS);
+const altOf = (who: Mascot) =>
+  who === "ela"
+    ? "Personagem oficial da AragãoDev, de cabelo longo, moletom preto com o símbolo A e fones de ouvido"
+    : "Personagem oficial da AragãoDev, de moletom preto com o símbolo A e fones de ouvido";
 
 /**
  * Enquadramentos do personagem oficial. Todos são RECORTES literais da imagem original
@@ -22,14 +38,16 @@ export function CharacterShot({
   sizes,
   priority,
   decorative,
+  who = "ele",
 }: {
+  who?: Mascot;
   shot: Shot;
   className?: string;
   sizes: string;
   priority?: boolean;
   decorative?: boolean;
 }) {
-  const s = SHOTS[shot];
+  const s = pick(who)[shot];
   return (
     <Image
       src={s.src}
@@ -38,7 +56,7 @@ export function CharacterShot({
       sizes={sizes}
       quality={85}
       priority={priority}
-      alt={decorative ? "" : "Personagem oficial da AragãoDev, de moletom preto com o símbolo A e fones de ouvido"}
+      alt={decorative ? "" : altOf(who)}
       className={cn("h-auto w-full select-none", className)}
       draggable={false}
     />
@@ -57,7 +75,9 @@ export function CharacterArt({
   breakpoint = 1024,
   priority,
   className,
+  who = "ele",
 }: {
+  who?: Mascot;
   desktop: Shot;
   mobile: Shot;
   sizesDesktop: string;
@@ -66,9 +86,9 @@ export function CharacterArt({
   priority?: boolean;
   className?: string;
 }) {
-  const alt = "Personagem oficial da AragãoDev, de moletom preto com o símbolo A e fones de ouvido";
-  const d = SHOTS[desktop];
-  const m = SHOTS[mobile];
+  const alt = altOf(who);
+  const d = pick(who)[desktop];
+  const m = pick(who)[mobile];
   const dp = getImageProps({ src: d.src, width: d.width, height: d.height, sizes: sizesDesktop, quality: 85, alt });
   const mp = getImageProps({ src: m.src, width: m.width, height: m.height, sizes: sizesMobile, quality: 85, alt, priority });
   return (
