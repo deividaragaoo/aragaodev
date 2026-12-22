@@ -82,7 +82,7 @@ export function HeroStage({ onRequestContact }: { onRequestContact: () => void }
           <span className="hs-acc block">{c.accent}</span>
         </h1>
         <p className="hero-in hs-lead" style={d(0.25)}>{hero.lead}</p>
-        <div className="hero-in mt-6 flex flex-col gap-3 sm:flex-row" style={d(0.32)}>
+        <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={d(0.32)}>
           <Button size="lg" onClick={onRequestContact}>
             {hero.start}
             <ArrowRight className="h-5 w-5" aria-hidden="true" />

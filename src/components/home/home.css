@@ -64,11 +64,9 @@ body:has(.ds-home) {
 .home-header-logo {
   transition: opacity 0.4s var(--ds-ease-out), transform 0.5s var(--ds-ease-out);
 }
-.home-header:not([data-stuck="true"]) .home-header-logo {
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-}
+.home-logo-d { display: none; }
+body:has(.hs-root) .home-header:not([data-stuck="true"]) .home-logo-d { display: block; }
+body:has(.hs-root) .home-header:not([data-stuck="true"]) .home-logo-l { display: none; }
 .home-navlink {
   position: relative;
   padding: 0.5rem 0.125rem;

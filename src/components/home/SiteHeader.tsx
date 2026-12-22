@@ -76,8 +76,9 @@ export function SiteHeader({ onRequestContact, ready }: { onRequestContact: () =
         className="home-header fixed inset-x-0 top-0 z-[100] pt-[env(safe-area-inset-top,0px)]"
       >
         <div className="mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-8">
-          <a href="#inicio" aria-label="AragãoDev" tabIndex={stuck ? 0 : -1} aria-hidden={stuck ? undefined : true} className="home-header-logo relative z-10 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-ds-orange-500)]">
-            <HomeLogo priority className="h-8 sm:h-9" />
+          <a href="#inicio" aria-label="AragãoDev" className="home-header-logo relative z-10 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-ds-orange-500)]">
+            <HomeLogo priority className="home-logo-l h-8 sm:h-9" />
+            <HomeLogo tone="dark" priority className="home-logo-d h-8 sm:h-9" />
           </a>
 
           <nav aria-label={c.primary} className="hidden flex-1 justify-center md:flex">
