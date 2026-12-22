@@ -36,7 +36,7 @@ export function AboutSection() {
           {/* Personagem: busto + lente do rosto */}
           <Reveal dir="right" className="relative max-lg:absolute max-lg:right-[-6%] max-lg:top-10 max-lg:w-[min(44%,19rem)] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:mx-auto lg:w-full lg:max-w-[26rem]">
             <span aria-hidden="true" className="absolute inset-x-[-10%] bottom-0 top-[10%] rounded-t-full bg-[radial-gradient(closest-side,rgba(255,106,0,0.28),transparent_75%)]" />
-            <CharacterShot who="ela" shot="bust" sizes="(min-width: 1024px) 26vw, 44vw" className="relative drop-shadow-[0_24px_32px_rgba(22,23,26,0.3)]" />
+            <CharacterShot who="ela" shot="bust" sizes="(min-width: 1024px) 26vw, 44vw" className="relative [mask-image:linear-gradient(to_bottom,#000_66%,transparent_97%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_66%,transparent_97%)] drop-shadow-[0_24px_32px_rgba(22,23,26,0.3)]" />
             <div aria-hidden="true" className="mf-lens absolute -left-[10%] bottom-[8%] z-10 hidden aspect-square w-[38%] overflow-hidden rounded-full border-[4px] border-white bg-[#ffe9d6] sm:block">
               <CharacterShot who="ela" shot="face" decorative sizes="160px" className="!h-full !w-full scale-110 object-cover object-top" />
             </div>
