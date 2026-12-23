@@ -101,6 +101,34 @@ const projectCopy = {
       caption: "Admin dashboard",
     },
   },
+  "sou-dono-marcas": {
+    pt: {
+      category: "Site Institucional",
+      description:
+        "Site institucional para registro de marcas e patentes, com apresentação dos serviços, etapas do processo, equipe, perguntas frequentes, versão em inglês e contato direto por WhatsApp.",
+      caption: "Site institucional",
+    },
+    en: {
+      category: "Corporate Website",
+      description:
+        "Corporate website for trademark and patent registration, with services, process steps, team, FAQ, an English version and direct WhatsApp contact.",
+      caption: "Corporate website",
+    },
+  },
+  "geraldo-guerra": {
+    pt: {
+      category: "Site Institucional",
+      description:
+        "Site institucional para escritório de advocacia, com áreas de atuação, equipe, valores, versão em inglês e canal de contato, em uma identidade sóbria e sofisticada.",
+      caption: "Site institucional",
+    },
+    en: {
+      category: "Corporate Website",
+      description:
+        "Corporate website for a law firm, with practice areas, team, values, an English version and a contact channel, in a sober and sophisticated identity.",
+      caption: "Corporate website",
+    },
+  },
   "pierre-onassis": {
     pt: {
       category: "Landing Page",

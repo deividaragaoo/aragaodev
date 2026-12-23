@@ -24,6 +24,8 @@
 
 - #PartiuPizza: delivery de pizzas com cardápio digital, carrinho e pedidos otimizados para mobile — https://partiu-pizza.vercel.app/
 - Pizzaria Carioca: cardápio digital premium para pizzaria — https://pizzariacarioca.vercel.app/
+- Sou Dono Marcas: site institucional para registro de marcas e patentes — https://www.soudonomarcas.com/
+- Geraldo Guerra: site institucional para escritório de advocacia — https://www.geraldoguerra.com/
 - Pierre Onassis: landing page para produtor musical — https://www.pierreonassis.com/
 - Bruno Toquinho: landing page para compositor e produtor musical — https://brunotoquinho.vercel.app/
 - Mana Pizzaria: painel administrativo para pedidos, produtos, estoque e financeiro — https://manapizzaria.vercel.app/
