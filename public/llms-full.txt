@@ -29,6 +29,8 @@ Sistema completo de gestão comercial, com PDV, controle de estoque, vendas, fin
 
 - #PartiuPizza (Delivery) — https://partiu-pizza.vercel.app/ — Plataforma de delivery de pizzas com cardápio digital, produtos em destaque, carrinho e pedidos, otimizada para mobile.
 - Pizzaria Carioca (Cardápio digital) — https://pizzariacarioca.vercel.app/ — Cardápio digital premium para pizzaria tradicional, com destaques, formas de pagamento, endereço integrado e experiência completa de pedido.
+- Sou Dono Marcas (Site institucional) — https://www.soudonomarcas.com/ — Site institucional para registro de marcas e patentes, com serviços, etapas do processo, equipe, perguntas frequentes e contato por WhatsApp.
+- Geraldo Guerra (Site institucional) — https://www.geraldoguerra.com/ — Site institucional para escritório de advocacia, com áreas de atuação, equipe, valores e canal de contato.
 - Pierre Onassis (Landing page) — https://www.pierreonassis.com/ — Landing page de contato para produtor musical, com portfólio de produções, serviços e integração com WhatsApp.
 - Bruno Toquinho (Landing page) — https://brunotoquinho.vercel.app/ — Landing page de contato para compositor e produtor musical, com portfólio de artistas, estilos musicais e integração com WhatsApp.
 - Mana Pizzaria (Sistema administrativo) — https://manapizzaria.vercel.app/ — Painel interno para gestão de pedidos, produtos, estoque, financeiro e relatórios.

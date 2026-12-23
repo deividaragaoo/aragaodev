@@ -60,6 +60,8 @@ export const homeCopy = {
       shorts: {
         "partiu-pizza": "Delivery de pizzas com cardápio digital e pedidos no mobile.",
         "pizzaria-carioca": "Cardápio digital premium para pizzaria tradicional.",
+        "sou-dono-marcas": "Site institucional para registro de marcas e patentes.",
+        "geraldo-guerra": "Site institucional para escritório de advocacia.",
         "pierre-onassis": "Landing page cinematográfica para produtor musical.",
         "bruno-toquinho": "Presença digital para compositor e produtor musical.",
         "mana-pizzaria": "Painel interno para gestão de pedidos e operação.",
@@ -159,6 +161,8 @@ export const homeCopy = {
       shorts: {
         "partiu-pizza": "Pizza delivery with a digital menu and mobile ordering.",
         "pizzaria-carioca": "Premium digital menu for a traditional pizzeria.",
+        "sou-dono-marcas": "Corporate website for trademark and patent registration.",
+        "geraldo-guerra": "Corporate website for a law firm.",
         "pierre-onassis": "Cinematic landing page for a music producer.",
         "bruno-toquinho": "Digital presence for a composer and music producer.",
         "mana-pizzaria": "Internal dashboard for orders and operations.",
