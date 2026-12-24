@@ -129,6 +129,34 @@ const projectCopy = {
       caption: "Corporate website",
     },
   },
+  "realeza-do-sertao": {
+    pt: {
+      category: "E-commerce",
+      description:
+        "Loja virtual de moda feminina, com coleções, categorias de produtos, busca, lista de desejos, carrinho e identidade visual inspirada na essência do sertão.",
+      caption: "Loja virtual",
+    },
+    en: {
+      category: "E-commerce",
+      description:
+        "Women's fashion online store, with collections, product categories, search, wishlist, cart and a visual identity inspired by the essence of the sertão.",
+      caption: "Online store",
+    },
+  },
+  "meowe": {
+    pt: {
+      category: "E-commerce",
+      description:
+        "Loja virtual de marca de bonés, com página de produto, escolha de cores, carrinho, acompanhamento de pedido e assistente na página.",
+      caption: "Loja virtual",
+    },
+    en: {
+      category: "E-commerce",
+      description:
+        "Online store for a cap brand, with a product page, color selection, cart, order tracking and an on-page assistant.",
+      caption: "Online store",
+    },
+  },
   "pierre-onassis": {
     pt: {
       category: "Landing Page",
