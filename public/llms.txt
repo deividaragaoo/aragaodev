@@ -26,6 +26,8 @@
 - Pizzaria Carioca: cardápio digital premium para pizzaria — https://pizzariacarioca.vercel.app/
 - Sou Dono Marcas: site institucional para registro de marcas e patentes — https://www.soudonomarcas.com/
 - Geraldo Guerra: site institucional para escritório de advocacia — https://www.geraldoguerra.com/
+- Realeza do Sertão: loja virtual de moda feminina — https://www.realezadosertao.com.br/
+- MEOWE: loja virtual de marca de bonés — https://meowe-jade.vercel.app/
 - Pierre Onassis: landing page para produtor musical — https://www.pierreonassis.com/
 - Bruno Toquinho: landing page para compositor e produtor musical — https://brunotoquinho.vercel.app/
 - Mana Pizzaria: painel administrativo para pedidos, produtos, estoque e financeiro — https://manapizzaria.vercel.app/
