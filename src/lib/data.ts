@@ -68,7 +68,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "argo-pdv",
-    screen: "/projects/argo-pdv/screen.webp",
+    screen: "/projects/argo-pdv/screen-real.webp",
     accent: "#ff6a00",
     logo: "/projects/argo-pdv/logo.webp",
     wordmark: ["ARGO", "PDV"],
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     metrics: { Módulos: "7", Tipo: "Gestão", Foco: "Operação" },
     gallery: [
       {
-        src: "/projects/argo-pdv/screen.webp",
+        src: "/projects/argo-pdv/screen-real.webp",
         alt: "Dashboard do ARGO PDV, sistema de gestão comercial",
         caption: "Painel de gestão",
         fit: "cover",
