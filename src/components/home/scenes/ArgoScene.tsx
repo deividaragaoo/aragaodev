@@ -13,7 +13,9 @@ import "./scenes.css";
 
 const icons = [BarChart3, ShoppingCart, Boxes, TrendingUp, Receipt, Users, Gauge];
 
-/** Recorte literal da captura real (1600×1000). */
+/** Recorte literal da captura real do sistema (1656×950). */
+const SHOT_W = 1656;
+const SHOT_H = 950;
 function Crop({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return (
     <span
@@ -21,9 +23,9 @@ function Crop({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
       className="block bg-no-repeat"
       style={{
         aspectRatio: `${w} / ${h}`,
-        backgroundImage: "url(/projects/argo-pdv/screen.webp)",
-        backgroundSize: `${(1600 / w) * 100}% auto`,
-        backgroundPosition: `${(x / (1600 - w)) * 100}% ${(y / (1000 - h)) * 100}%`,
+        backgroundImage: "url(/projects/argo-pdv/screen-real.webp)",
+        backgroundSize: `${(SHOT_W / w) * 100}% auto`,
+        backgroundPosition: `${(x / (SHOT_W - w)) * 100}% ${(y / (SHOT_H - h)) * 100}%`,
       }}
     />
   );
@@ -77,12 +79,12 @@ export function ArgoScene() {
         <Reveal dir="right" className="ag-stage th-tilt relative lg:col-span-7">
           <div className="th-in relative mx-auto w-[92%]">
             <div className="th-screen">
-              <Image src={argo.screen} alt={c.alt} fill sizes="(min-width: 1024px) 52vw, 92vw" quality={80} className="object-cover object-left-top" />
+              <Image src={argo.screen} alt={c.alt} fill sizes="(min-width: 1024px) 52vw, 92vw" quality={80} className="object-cover" />
             </div>
-            <Float dx={-50} dy={-70} z={140} className="-left-4 top-[2%] hidden w-[30%] sm:block"><Crop x={316} y={150} w={420} h={150} /></Float>
-            <Float dx={70} dy={-60} z={200} className="-right-4 top-[6%] hidden w-[28%] sm:block"><Crop x={930} y={330} w={620} h={260} /></Float>
-            <Float dx={70} dy={80} z={160} className="-right-2 bottom-[2%] hidden w-[30%] sm:block"><Crop x={930} y={614} w={620} h={326} /></Float>
-            <Float dx={-60} dy={80} z={90} className="-left-2 bottom-[-2%] hidden w-[22%] sm:block"><Crop x={316} y={330} w={590} h={610} /></Float>
+            <Float dx={-50} dy={-70} z={140} className="-left-4 top-[2%] hidden w-[30%] sm:block"><Crop x={281} y={161} w={525} h={100} /></Float>
+            <Float dx={70} dy={-60} z={200} className="-right-4 top-[6%] hidden w-[28%] sm:block"><Crop x={281} y={285} w={1347} h={292} /></Float>
+            <Float dx={70} dy={80} z={160} className="-right-2 bottom-[2%] hidden w-[30%] sm:block"><Crop x={781} y={620} w={847} h={330} /></Float>
+            <Float dx={-60} dy={80} z={90} className="-left-2 bottom-[-2%] hidden w-[22%] sm:block"><Crop x={0} y={100} w={250} h={560} /></Float>
           </div>
           <p className="mt-8 text-center font-mono text-[0.5625rem] uppercase tracking-[0.2em] text-white/45">{c.floats.note}</p>
         </Reveal>
