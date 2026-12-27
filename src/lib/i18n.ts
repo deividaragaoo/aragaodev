@@ -129,6 +129,20 @@ const projectCopy = {
       caption: "Corporate website",
     },
   },
+  "filmae-rec": {
+    pt: {
+      category: "Site Institucional",
+      description:
+        "Site institucional para produtora audiovisual, com apresentação em vídeo, manifesto, trabalhos, serviços de filmagem, fotografia e captação com drone, e canal de contato.",
+      caption: "Site institucional",
+    },
+    en: {
+      category: "Corporate Website",
+      description:
+        "Corporate website for an audiovisual production company, with a video intro, manifesto, work, filming, photography and drone services, and a contact channel.",
+      caption: "Corporate website",
+    },
+  },
   "realeza-do-sertao": {
     pt: {
       category: "E-commerce",
