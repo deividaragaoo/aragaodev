@@ -16,7 +16,7 @@ export function DifferentialsSection() {
   const c = homeCopy[locale].why;
 
   return (
-    <section id="diferenciais" className="st-dark ds-tone-dark relative scroll-mt-20 overflow-hidden py-20 sm:py-28" data-tone="dark">
+    <section id="diferenciais" className="max-sm:hidden st-dark ds-tone-dark relative scroll-mt-20 overflow-hidden py-20 sm:py-28" data-tone="dark">
       <HorizonEdge />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(40%_50%_at_85%_55%,rgba(255,106,0,0.22),transparent_70%)]" />
       <div className="relative mx-auto max-w-[90rem] px-5 sm:px-10 lg:px-[4vw]">
