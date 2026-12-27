@@ -151,6 +151,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "filmae-rec",
+    screen: "/projects/filmae-rec/screen-2.webp",
+    accent: "#c9a97a",
+    title: "FILMAÊ REC",
+    category: "Site Institucional",
+    description:
+      "Site institucional para produtora audiovisual, com apresentação em vídeo, manifesto, trabalhos, serviços de filmagem, fotografia e captação com drone, e canal de contato.",
+    tags: ["Next.js", "Site Institucional", "UI/UX"],
+    gradient: "from-amber-700/30 via-stone-800/30 to-black/30",
+    image: "/projects/filmae-rec-logo.webp",
+    imageFit: "contain",
+    imageBg: "#0b0908",
+    url: "https://filmae-rec.vercel.app/",
+    metrics: { Tipo: "Institucional", Segmento: "Audiovisual", Foco: "Contato" },
+    gallery: [
+      {
+        src: "/projects/filmae-rec/screen-2.webp",
+        alt: "Site FILMAÊ REC",
+        caption: "Site institucional",
+        fit: "cover",
+        bg: "#0b0908",
+        aspect: "16/10",
+        padding: false,
+      },
+    ],
+  },
+  {
     id: "realeza-do-sertao",
     screen: "/projects/realeza-do-sertao/screen.webp",
     accent: "#c4622d",
